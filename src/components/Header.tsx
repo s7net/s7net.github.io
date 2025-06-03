@@ -20,7 +20,7 @@ const Header = () => {
             <div className="flex-shrink-0">
               <Avatar className="w-48 h-48 border-4 border-teal-300">
                 <AvatarImage 
-                  src="https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=400&h=400&fit=crop&crop=face" 
+                  src="https://avatars.githubusercontent.com/u/148908703?w=400&h=400&fit=crop&crop=face" 
                   alt="Alex Rodriguez Profile Picture"
                   className="object-cover"
                 />
