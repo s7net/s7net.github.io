@@ -6,32 +6,32 @@ const Skills = () => {
     {
       icon: <Cloud className="w-8 h-8" />,
       title: "Cloud Platforms",
-      skills: ["AWS", "Azure", "Google Cloud", "DigitalOcean"]
+      skills: ["Hetzner", "Azure", "Infomeniak", "DigitalOcean", "Asiatech", "ArvanCloud"]
     },
     {
       icon: <GitBranch className="w-8 h-8" />,
       title: "CI/CD & Version Control",
-      skills: ["Jenkins", "GitLab CI", "GitHub Actions", "Git", "ArgoCD"]
+      skills: ["GitLab CI", "GitHub Actions", "Git"]
     },
     {
       icon: <Server className="w-8 h-8" />,
       title: "Infrastructure & Containers",
-      skills: ["Docker", "Kubernetes", "Terraform", "Ansible", "Helm"]
+      skills: ["Docker", "Kubernetes", "Terraform", "Ansible"]
     },
     {
       icon: <Monitor className="w-8 h-8" />,
       title: "Monitoring & Logging",
-      skills: ["Prometheus", "Grafana", "ELK Stack", "Datadog", "New Relic"]
+      skills: ["Prometheus", "NetData","Grafana", "ELK Stack", "Datadog", "New Relic"]
     },
     {
       icon: <Database className="w-8 h-8" />,
       title: "Databases & Storage",
-      skills: ["PostgreSQL", "MongoDB", "Redis", "S3", "MinIO"]
+      skills: ["MySql", "MongoDB", "Redis", "S3", "Rclone"]
     },
     {
       icon: <Shield className="w-8 h-8" />,
-      title: "Security & Compliance",
-      skills: ["Vault", "SAST/DAST", "OWASP", "SOC 2", "GDPR"]
+      title: "Other",
+      skills: ["Network+", "Xray Core expert", "Python", "PHP"]
     }
   ];
 

@@ -18,28 +18,28 @@ const Contact = () => {
                 <Mail size={24} />
               </div>
               <h3 className="font-semibold mb-2">Email</h3>
-              <p className="text-teal-100">alex.rodriguez@email.com</p>
+              <p className="text-teal-100">info@s7net.ir</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="bg-teal-700 p-4 rounded-full mb-4">
                 <Phone size={24} />
               </div>
               <h3 className="font-semibold mb-2">Phone</h3>
-              <p className="text-teal-100">+1 (555) 123-4567</p>
+              <p className="text-teal-100">+98 (999) 959-2375</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="bg-teal-700 p-4 rounded-full mb-4">
                 <MapPin size={24} />
               </div>
               <h3 className="font-semibold mb-2">Location</h3>
-              <p className="text-teal-100">San Francisco, CA</p>
+              <p className="text-teal-100">Qom, IR</p>
             </div>
           </div>
           
-          <button className="bg-white text-teal-700 px-8 py-3 rounded-lg font-semibold hover:bg-teal-50 transition-colors flex items-center gap-2 mx-auto">
+          {/* <button className="bg-white text-teal-700 px-8 py-3 rounded-lg font-semibold hover:bg-teal-50 transition-colors flex items-center gap-2 mx-auto">
             <Download size={20} />
             Download Resume
-          </button>
+          </button> */}
         </div>
       </div>
     </section>

@@ -3,43 +3,42 @@ import { Calendar, MapPin } from 'lucide-react';
 
 const Experience = () => {
   const experiences = [
-    {
-      title: "Senior DevOps Engineer",
-      company: "TechCorp Solutions",
-      location: "San Francisco, CA",
-      period: "2022 - Present",
-      description: "Led infrastructure modernization initiative, migrating legacy systems to cloud-native architecture. Implemented GitOps workflows and reduced deployment time by 75%.",
-      achievements: [
-        "Designed and implemented Kubernetes clusters serving 10M+ daily requests",
-        "Established comprehensive monitoring stack reducing MTTR by 60%",
-        "Mentored junior engineers and led cross-functional DevOps adoption"
-      ]
-    },
-    {
-      title: "DevOps Engineer",
-      company: "StartupFlow Inc",
-      location: "Palo Alto, CA",
-      period: "2019 - 2022",
-      description: "Built CI/CD pipelines from scratch and established DevOps culture in a fast-growing startup environment. Focused on automation and infrastructure scalability.",
-      achievements: [
-        "Implemented infrastructure as code reducing provisioning time from days to minutes",
-        "Created automated testing framework improving code quality by 40%",
-        "Established security best practices and compliance frameworks"
-      ]
-    },
-    {
-      title: "Systems Administrator",
-      company: "DataSystems LLC",
-      location: "San Jose, CA",
-      period: "2017 - 2019",
-      description: "Managed on-premise infrastructure and began transition to cloud platforms. Focused on system reliability and performance optimization.",
-      achievements: [
-        "Maintained 99.8% uptime across critical production systems",
-        "Automated backup and disaster recovery procedures",
-        "Reduced operational costs by 30% through infrastructure optimization"
-      ]
-    }
-  ];
+  {
+    title: "DevOps Engineer",
+    company: "IranServer Co.",
+    location: "Tehran-Mashhad, IR",
+    period: "2025 - Present",
+    description: "Contributing to infrastructure automation and hosting management. Focused on improving deployment pipelines, container orchestration with Docker and Kubernetes, and enhancing system reliability.",
+    achievements: [
+      "Automated deployment processes using Ansible and Terraform, reducing manual tasks significantly",
+      "Managed containerized applications to support scalable hosting services",
+      "Improved server monitoring and incident response, lowering downtime"
+    ]
+  },
+  {
+    title: "Freelance DevOps & Backend Developer",
+    location: "Remote, IR",
+    period: "2023 - 2025",
+    description: "Worked on various projects involving PHP backend development, REST API design, and deployment automation. Integrated CI/CD pipelines and containerization to streamline development workflows.",
+    achievements: [
+      "Built and deployed REST APIs using PHP and Python frameworks",
+      "Implemented Docker-based development environments for multiple clients",
+      "Introduced automated testing and deployment pipelines improving release cycles"
+    ]
+  },
+  {
+    title: "Junior System Administrator",
+    location: "Remote, IR",
+    period: "2020 - 2023",
+    description: "Provided system administration and support for Linux servers, assisted in application deployments, and participated in small-scale infrastructure projects.",
+    achievements: [
+      "Maintained Linux servers ensuring stability and security",
+      "Automated routine tasks with shell scripting and configuration management",
+      "Supported migration from legacy hosting setups to container-based solutions"
+    ]
+  }
+];
+
 
   return (
     <section className="py-16 px-6 bg-white">
