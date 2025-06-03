@@ -10,7 +10,7 @@ const Header = () => {
           <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-8">
             <div className="flex-1">
               <h1 className="text-5xl font-bold mb-4">AmirHossein Soleimani</h1>
-              <h2 className="text-2xl text-teal-100 mb-6">DevOps Engineer</h2>
+              <h2 className="text-2xl text-teal-100 mb-6">DevOps Engineer && Backend Developer</h2>
               <p className="text-lg text-teal-50 mb-8 max-w-2xl leading-relaxed">
 DevOps engineer with practical experience in automation, CI/CD, and infrastructure management. Skilled with Docker, Kubernetes, Ansible, and hosting tools like cPanel. Focused on scalable systems and continuous learning.
               </p>
@@ -20,7 +20,7 @@ DevOps engineer with practical experience in automation, CI/CD, and infrastructu
               <Avatar className="w-48 h-48 border-4 border-teal-300">
                 <AvatarImage 
                   src="https://avatars.githubusercontent.com/u/148908703?w=400&h=400&fit=crop&crop=face" 
-                  alt="Alex Rodriguez Profile Picture"
+                  alt="amirhossein soleimani"
                   className="object-cover"
                 />
                 <AvatarFallback className="text-6xl font-bold text-teal-700 bg-teal-100">
