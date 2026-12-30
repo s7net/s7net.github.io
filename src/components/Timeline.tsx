@@ -2,6 +2,7 @@ const years = [
   {
     year: "2026",
     items: [
+      ["Dec", "ControlH", "ControlH", "Web panel for Hetzner Cloud servers"],
       ["Dec", "LinuxCMD", "LinuxCMD", "Linux command reference in Persian"],
       ["Dec", "Ghabooli", "Ghabooli", "Driving theory game for web and Android"],
       ["Dec", "MonitorFlare node", "monitorflare-node", "Server metrics agent, written in Rust"],

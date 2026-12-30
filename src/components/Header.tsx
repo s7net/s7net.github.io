@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import { Globe, Terminal } from "lucide-react";
+import BuildStage from "@/components/BuildStage";
 import Avatar from "@/components/Avatar";
 import BrandIcon from "@/components/BrandIcon";
-import Cube from "@/components/Cube";
 import Note from "@/components/Note";
 
 const details = [
@@ -12,25 +12,34 @@ const details = [
   { icon: <BrandIcon name="telegram" size={15} />, text: "@s7net", href: "https://t.me/s7net" },
 ];
 
+const steps = [
+  { name: "Motherboard", text: "Scroll to put the computer together." },
+  { name: "CPU", text: "Runs every instruction." },
+  { name: "Cooler", text: "Carries the heat away from the CPU." },
+  { name: "RAM", text: "Holds what is running right now." },
+  { name: "SSD", text: "Keeps the data when the power is off." },
+  { name: "Graphics card", text: "Does thousands of small sums at once." },
+  { name: "Power", text: "Everything is connected and running." },
+];
+
 const Header = () => (
   <header className="frame relative">
-    <Cube />
-    <Note side="right" className="top-32">follows your cursor</Note>
-
-    <div className="line-t relative flex items-stretch bg-background">
-      <div className="shrink-0 border-r p-1.5">
-        <Avatar alt="AmirHossein Soleimani's profile picture: a person lighting up the night sky with a torch" />
+    <BuildStage steps={steps}>
+      <div className="line-t relative flex items-stretch bg-background">
+        <div className="shrink-0 border-r p-1.5">
+          <Avatar alt="AmirHossein Soleimani's profile picture: a person lighting up the night sky with a torch" />
+        </div>
+        <h1 className="flex min-w-0 flex-1 flex-col">
+          <span className="flex flex-1 items-center whitespace-nowrap px-4 py-3 font-mono text-[clamp(1.375rem,7.2vw,3.75rem)] font-medium leading-none tracking-[-0.05em] sm:px-5">
+            <span className="anim typed inline-block" style={{ "--steps": 13 } as CSSProperties}>~/AmirHossein</span>
+            <span aria-hidden className="anim caret" />
+          </span>{" "}
+          <span className="border-t px-4 font-normal tracking-normal py-2 text-sm text-muted-foreground sm:px-5 sm:text-base">
+            I'm AmirHossein Soleimani. I run Linux servers and build tools for them.
+          </span>
+        </h1>
       </div>
-      <h1 className="flex min-w-0 flex-1 flex-col">
-        <span className="flex flex-1 items-center whitespace-nowrap px-4 py-3 font-mono text-[clamp(1.375rem,7.2vw,3.75rem)] font-medium leading-none tracking-[-0.05em] sm:px-5">
-          <span className="anim typed inline-block" style={{ "--steps": 13 } as CSSProperties}>~/AmirHossein</span>
-          <span aria-hidden className="anim caret" />
-        </span>{" "}
-        <span className="border-t px-4 font-normal tracking-normal py-2 text-sm text-muted-foreground sm:px-5 sm:text-base">
-          I'm AmirHossein Soleimani. I run Linux servers and build tools for them.
-        </span>
-      </h1>
-    </div>
+    </BuildStage>
 
     <div aria-hidden className="hatch" />
 

@@ -1,14 +1,33 @@
 import { Languages } from "lucide-react";
 import Avatar from "@/components/Avatar";
+import BuildStage from "@/components/BuildStage";
 import BrandIcon from "@/components/BrandIcon";
-import Cube from "@/components/Cube";
 import Floaters from "@/components/Floaters";
 import InView from "@/components/InView";
 import Logo from "@/components/Logo";
 import Wordmark from "@/components/Wordmark";
+import controlh from "@/assets/controlh.webp";
 import monitorflare from "@/assets/monitorflare.webp";
 import linuxcmd from "@/assets/linuxcmd.webp";
 import ghabooli from "@/assets/ghabooli.webp";
+
+const links = [
+  { href: "#about", label: "درباره من", show: "hidden sm:block" },
+  { href: "#experience", label: "سابقه کاری", show: "hidden sm:block" },
+  { href: "#services", label: "خدمات", show: "hidden sm:block" },
+  { href: "#work", label: "پروژه‌ها", show: "" },
+  { href: "#contact", label: "تماس", show: "" },
+];
+
+const steps = [
+  { name: "مادربرد", text: "اسکرول کنید تا کامپیوتر سرهم شود." },
+  { name: "پردازنده", text: "همهٔ دستورها را اجرا می‌کند." },
+  { name: "خنک‌کننده", text: "گرمای پردازنده را بیرون می‌برد." },
+  { name: "رم", text: "چیزهایی را که الان در حال اجراست نگه می‌دارد." },
+  { name: "SSD", text: "داده‌ها را بعد از خاموش شدن هم نگه می‌دارد." },
+  { name: "کارت گرافیک", text: "هزاران محاسبهٔ کوچک را هم‌زمان انجام می‌دهد." },
+  { name: "برق", text: "همه چیز وصل و روشن است." },
+];
 
 const jobs = [
   { when: "اکنون", name: "کسب‌وکار شخصی", text: "از وقتی از ایران‌سرور بیرون آمدم برای خودم کار می‌کنم." },
@@ -25,6 +44,14 @@ const services = [
 ];
 
 const projects = [
+  {
+    name: "ControlH",
+    image: controlh,
+    alt: "فهرست سرورهای یک پروژه در پنل ControlH، با دادهٔ نمایشی",
+    text: "پنل وب برای سرورهای Hetzner Cloud: همهٔ پروژه‌ها، سرورها، IPها و فضای ذخیره‌سازی در یک صفحه، با دسترسی محدود برای هر مدیر. ربات تلگرام و بله هم دارد که خاموش شدن سرور و سررسید فاکتور را خبر می‌دهد. با یک دستور نصب می‌شود و دیتابیس نمی‌خواهد. این پنل فورک من از ErfJabs/Hector است.",
+    href: "https://github.com/s7net/ControlH#install",
+    action: "نصب ControlH",
+  },
   {
     name: "MonitorFlare",
     image: monitorflare,
@@ -56,107 +83,120 @@ const title = "section-title !tracking-normal";
 /** The Persian page at /fa/. Letter spacing stays normal here, because Persian letters join. */
 const Fa = () => (
   <div lang="fa" dir="rtl" className="relative overflow-x-clip">
-    <Floaters />
     <nav aria-label="اصلی" className="sticky top-0 z-20 border-b bg-background">
       <div className="relative mx-auto flex h-14 max-w-[800px] items-center justify-between px-4 sm:px-5">
-        <a href="/fa/" dir="ltr" className="flex items-center gap-2 rounded py-2 font-mono text-sm font-medium sm:text-base">
-          ~/AmirHossein
+        <a href="/fa/" className="flex items-center gap-2 rounded py-2 font-semibold sm:text-lg">
+          امیرحسین
           <Logo className="h-5 w-5" />
         </a>
-        <ul className="flex items-center gap-4 text-sm text-muted-foreground">
-          <li><a href="#work" className="block py-2.5 hover:text-foreground">پروژه‌ها</a></li>
-          <li><a href="#contact" className="block py-2.5 hover:text-foreground">تماس</a></li>
-          <li><a href="/" lang="en" hrefLang="en" className="flex items-center gap-1.5 rounded-[6px] border border-foreground/30 px-2.5 py-1.5 text-foreground transition-colors hover:bg-secondary"><Languages size={15} aria-hidden /> English</a></li>
+        <ul className="flex items-center text-sm">
+          {links.map(({ href, label, show }) => (
+            <li key={href} className={show}>
+              {/* Persian letters sit low on the line, so lift them level with the Latin text */}
+              <a href={href} className="block -translate-y-px whitespace-nowrap rounded px-1.5 py-2.5 text-muted-foreground transition-colors hover:text-foreground sm:px-3">
+                {label}
+              </a>
+            </li>
+          ))}
+          <li className="mr-2">
+            <a href="/" hrefLang="en" className="flex items-center gap-1.5 rounded-[6px] border border-foreground/30 px-2.5 py-1.5 text-foreground transition-colors hover:bg-secondary">
+              <Languages size={15} aria-hidden /> <span className="-translate-y-px">انگلیسی</span>
+            </a>
+          </li>
         </ul>
       </div>
     </nav>
 
     <InView>
       <header className="frame relative">
-        <div dir="ltr"><Cube /></div>
-        <div className="line-t relative flex items-stretch bg-background">
-          <div className="shrink-0 border-l p-1.5">
-            <Avatar alt="عکس پروفایل امیرحسین سلیمانی: کسی که با چراغ‌قوه آسمان شب را روشن کرده" />
+        <BuildStage steps={steps}>
+          <div className="line-t relative flex items-stretch bg-background">
+            <div className="shrink-0 border-l p-1.5">
+              <Avatar alt="عکس پروفایل امیرحسین سلیمانی: کسی که با چراغ‌قوه آسمان شب را روشن کرده" />
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <h1 className="flex flex-1 items-center px-4 py-3 text-[clamp(1.375rem,7vw,3.5rem)] font-semibold leading-tight sm:px-5">
+                امیرحسین سلیمانی
+              </h1>
+              <p className="border-t px-4 py-2 text-sm text-muted-foreground sm:px-5 sm:text-base">
+                مهندس DevOps، معروف به s7net
+              </p>
+            </div>
           </div>
-          <div className="flex min-w-0 flex-1 flex-col">
-            <h1 className="flex flex-1 items-center px-4 py-3 text-[clamp(1.375rem,7vw,3.5rem)] font-semibold leading-tight sm:px-5">
-              امیرحسین سلیمانی
-            </h1>
-            <p className="border-t px-4 py-2 text-sm text-muted-foreground sm:px-5 sm:text-base">
-              مهندس DevOps، معروف به s7net
-            </p>
-          </div>
-        </div>
+        </BuildStage>
       </header>
     </InView>
 
-    <main className="frame">
-      <div aria-hidden className="hatch" />
-      <section id="about">
-        <h2 className={title}>درباره من</h2>
-        <div className="space-y-4 p-4 leading-8 text-muted-foreground sm:p-5">
-          <p className="text-foreground">
-            من امیرحسین سلیمانی هستم (<span lang="en" dir="ltr">AmirHossein Soleimani</span>)، مهندس DevOps، و
-            در اینترنت با نام s7net شناخته می‌شوم. سرورهای لینوکسی را مدیریت می‌کنم، کارهای دور و برشان را
-            خودکار می‌کنم و ابزارهایی را که در این مسیر می‌سازم منتشر می‌کنم. برنامه‌های آموزشی هم می‌سازم.
-          </p>
-          <p>
-            کار من ساخت، استقرار، مانیتورینگ، بکاپ و اتصال سرورهای ابری و اختصاصی به هم است. وقتی ببینم کاری را
-            دو بار انجام می‌دهم، برایش اسکریپت می‌نویسم؛ معمولاً با Bash ساده، چون روی هر سروری بدون نصب چیزی اجرا می‌شود.
-          </p>
-        </div>
-      </section>
+    <div className="relative">
+      <Floaters />
+      <main className="frame">
+        <div aria-hidden className="hatch" />
+        <section id="about">
+          <h2 className={title}>درباره من</h2>
+          <div className="space-y-4 p-4 leading-8 text-muted-foreground sm:p-5">
+            <p className="text-foreground">
+              من امیرحسین سلیمانی هستم (<span lang="en" dir="ltr">AmirHossein Soleimani</span>)، مهندس DevOps، و
+              در اینترنت با نام s7net شناخته می‌شوم. سرورهای لینوکسی را مدیریت می‌کنم، کارهای دور و برشان را
+              خودکار می‌کنم و ابزارهایی را که در این مسیر می‌سازم منتشر می‌کنم. برنامه‌های آموزشی هم می‌سازم.
+            </p>
+            <p>
+              کار من ساخت، استقرار، مانیتورینگ، بکاپ و اتصال سرورهای ابری و اختصاصی به هم است. وقتی ببینم کاری را
+              دو بار انجام می‌دهم، برایش اسکریپت می‌نویسم؛ معمولاً با Bash ساده، چون روی هر سروری بدون نصب چیزی اجرا می‌شود.
+            </p>
+          </div>
+        </section>
 
-      <div aria-hidden className="hatch" />
-      <section id="experience">
-        <h2 className={title}>سابقه کاری</h2>
-        <ol className="divide-y">
-          {jobs.map(({ when, name, text }) => (
-            <li key={name} className="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[6rem_1fr]">
-              <span className="px-4 py-4 text-muted-foreground sm:px-5">{when}</span>
-              <div className="px-4 py-4 sm:border-r sm:px-5">
-                <h3 className="font-semibold">{name}</h3>
-                <p className="mt-1 text-muted-foreground">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <div aria-hidden className="hatch" />
-      <section id="services">
-        <h2 className={title}>در چه کارهایی کمک می‌کنم</h2>
-        <ul className="grid gap-px bg-border sm:grid-cols-2">
-          {services.map(({ title, text }) => (
-            <li key={title} className="bg-background p-4 sm:p-5">
-              <h3 className="font-semibold">{title}</h3>
-              <p className="mt-2 leading-7 text-muted-foreground">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div aria-hidden className="hatch" />
-      <section id="work">
-        <h2 className={title}>پروژه‌ها</h2>
-        <div className="divide-y">
-          {projects.map((p) => (
-            <article key={p.name} className="grid gap-5 p-4 sm:grid-cols-2 sm:items-center sm:p-5">
-              <img src={p.image} alt={p.alt} loading="lazy" className="aspect-[16/10] w-full rounded-lg border object-cover object-top" />
-              <div>
-                <h3 className="text-xl font-semibold">{p.name}</h3>
-                <p className="mt-3 leading-7 text-muted-foreground">{p.text}</p>
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <a href={p.href} className="btn btn-quiet">{p.action}</a>
-                  <a href={`https://github.com/s7net/${p.name}`} className="text-link">{p.name} در گیت‌هاب</a>
+        <div aria-hidden className="hatch" />
+        <section id="experience">
+          <h2 className={title}>سابقه کاری</h2>
+          <ol className="divide-y">
+            {jobs.map(({ when, name, text }) => (
+              <li key={name} className="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[6rem_1fr]">
+                <span className="px-4 py-4 text-muted-foreground sm:px-5">{when}</span>
+                <div className="px-4 py-4 sm:border-r sm:px-5">
+                  <h3 className="font-semibold">{name}</h3>
+                  <p className="mt-1 text-muted-foreground">{text}</p>
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-      <div aria-hidden className="hatch" />
-    </main>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div aria-hidden className="hatch" />
+        <section id="services">
+          <h2 className={title}>در چه کارهایی کمک می‌کنم</h2>
+          <ul className="grid gap-px bg-border sm:grid-cols-2">
+            {services.map(({ title, text }) => (
+              <li key={title} className="bg-background p-4 sm:p-5">
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-2 leading-7 text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div aria-hidden className="hatch" />
+        <section id="work">
+          <h2 className={title}>پروژه‌ها</h2>
+          <div className="divide-y">
+            {projects.map((p) => (
+              <article key={p.name} className="grid gap-5 p-4 sm:grid-cols-2 sm:items-center sm:p-5">
+                <img src={p.image} alt={p.alt} loading="lazy" className="aspect-[16/10] w-full rounded-lg border object-cover object-top" />
+                <div>
+                  <h3 className="text-xl font-semibold">{p.name}</h3>
+                  <p className="mt-3 leading-7 text-muted-foreground">{p.text}</p>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <a href={p.href} className="btn btn-quiet">{p.action}</a>
+                    <a href={`https://github.com/s7net/${p.name}`} className="text-link">{p.name} در گیت‌هاب</a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+        <div aria-hidden className="hatch" />
+      </main>
+    </div>
 
     <footer id="contact">
       <div className="frame px-4 py-16 text-center sm:py-20">

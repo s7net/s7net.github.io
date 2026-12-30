@@ -1,9 +1,19 @@
 import Tilt from "@/components/Tilt";
+import controlh from "@/assets/controlh.webp";
 import monitorflare from "@/assets/monitorflare.webp";
 import linuxcmd from "@/assets/linuxcmd.webp";
 import ghabooli from "@/assets/ghabooli.webp";
 
 const projects = [
+  {
+    id: "controlh",
+    name: "ControlH",
+    image: controlh,
+    alt: "ControlH listing the servers of a Hetzner project, with sample data",
+    text: "A web panel for Hetzner Cloud: every project, server, IP and storage bucket in one place, with limited access for each admin. Telegram and Bale bots warn you when a server turns off or an invoice is due. It installs with one command and needs no database. My fork of ErfJabs/Hector.",
+    href: "https://github.com/s7net/ControlH#install",
+    action: "Install ControlH",
+  },
   {
     id: "monitorflare",
     name: "MonitorFlare",
@@ -41,17 +51,17 @@ const Projects = () => (
         <article
           key={p.id}
           id={p.id}
-          className={`bg-background p-4 sm:p-5 ${i === 0 ? "md:col-span-2 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-6" : ""}`}
+          className={`bg-background p-4 sm:p-5 ${i < 2 ? "md:col-span-2 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-6" : ""}`}
         >
           <Tilt>
           <img
             src={p.image}
             alt={p.alt}
             loading="lazy"
-            className={`w-full rounded-lg border object-cover object-top ${i === 0 ? "aspect-[4/3]" : "aspect-[2/1]"}`}
+            className={`w-full rounded-lg border object-cover object-top ${i < 2 ? "aspect-[4/3]" : "aspect-[2/1]"}`}
           />
           </Tilt>
-          <div className={i === 0 ? "mt-6 md:mt-0" : "mt-6"}>
+          <div className={i < 2 ? "mt-6 md:mt-0" : "mt-6"}>
             <h3 className="title-sm">{p.name}</h3>
             <p className="mt-3 max-w-[56ch] leading-6 text-muted-foreground">{p.text}</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">

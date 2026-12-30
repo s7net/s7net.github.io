@@ -22,18 +22,20 @@ const Index = () => {
 
   return (
     <div className="relative overflow-x-clip">
-      <Floaters />
       <Nav />
       <InView><Header /></InView>
-      <main ref={main} className="frame">
-        {sections.map((Section, i) => (
-          <InView key={i} className="fold">
-            <div aria-hidden className="hatch" />
-            <Section />
-          </InView>
-        ))}
-        <div aria-hidden className="hatch" />
-      </main>
+      <div className="relative">
+        <Floaters />
+        <main ref={main} className="frame">
+          {sections.map((Section, i) => (
+            <InView key={i} className="fold">
+              <div aria-hidden className="hatch" />
+              <Section />
+            </InView>
+          ))}
+          <div aria-hidden className="hatch" />
+        </main>
+      </div>
       <Contact />
     </div>
   );

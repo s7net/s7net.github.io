@@ -152,10 +152,6 @@
   .beam-out {
     animation-name: beam-out;
   }
-  .flash {
-    opacity: 0;
-    animation: flash 10s linear var(--delay) infinite both;
-  }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .tilt {
@@ -198,6 +194,89 @@
     opacity: calc(1 - 0.75 * var(--fold) * var(--fold));
   }
 
+  /* The computer on the first screen: see BuildStage and Motherboard. */
+  .stage {
+    height: calc(100svh + 260vh);
+  }
+  .board :is(path, rect, circle, polygon) {
+    vector-effect: non-scaling-stroke;
+  }
+  .solid {
+    --shade: 11%;
+    --edge: 0.6;
+    stroke: hsl(var(--foreground) / var(--edge));
+  }
+  .solid.bright {
+    --shade: 17%;
+    --edge: 0.85;
+  }
+  .solid.pcb {
+    --shade: 6%;
+  }
+  .face-top {
+    fill: hsl(0 0% var(--shade));
+  }
+  .face-left {
+    fill: hsl(0 0% calc(var(--shade) * 0.55));
+  }
+  .face-right {
+    fill: hsl(0 0% calc(var(--shade) * 0.75));
+  }
+  .part {
+    --lift: 200;
+    --shown: 0;
+    opacity: var(--shown);
+  }
+  .part-body {
+    transform: translateY(calc(var(--lift) * -1px));
+  }
+  .part:not([data-seated]) .solid {
+    stroke: var(--job);
+  }
+  .part .solid {
+    transition: stroke 900ms ease-out;
+  }
+  .guides {
+    stroke: var(--job);
+    stroke-dasharray: 3 4;
+    transition: opacity 300ms;
+  }
+  .part[data-seated] .guides {
+    opacity: 0;
+  }
+  .wire {
+    stroke: hsl(var(--foreground) / 0.5);
+    stroke-width: 2;
+  }
+  .glow {
+    transition: stroke 600ms, filter 600ms;
+  }
+  [data-power="on"] .glow {
+    stroke: var(--job);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 5px var(--job));
+  }
+  .jobs,
+  .power {
+    transition: opacity 600ms;
+  }
+  [data-power="off"] .jobs,
+  .stage:not([data-power="on"]) .power {
+    opacity: 0;
+  }
+  .pulse {
+    stroke: #62c073;
+    stroke-width: 1.5;
+    stroke-dasharray: 18 82;
+    animation: pulse 2.4s linear var(--delay) infinite;
+  }
+  .fan {
+    animation: fan 1.6s linear infinite;
+  }
+  .stage:not([data-power="on"]) :is(.fan, .pulse) {
+    animation-play-state: paused;
+  }
+
   .typed {
     animation: typed var(--time, 900ms) steps(var(--steps)) both;
   }
@@ -237,6 +316,16 @@
     .anim {
       animation: none;
     }
+    .stage {
+      height: auto;
+    }
+    .part {
+      --lift: 0;
+      --shown: 1;
+    }
+    .guides {
+      opacity: 0;
+    }
   }
 }
 
@@ -245,34 +334,36 @@
 @keyframes node-in {
   0% { offset-distance: 0%; opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
   2% { opacity: 1; }
-  7% { offset-distance: 52%; opacity: 1; }
-  12% { offset-distance: 54%; opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  7% { offset-distance: 38%; opacity: 1; }
+  12% { offset-distance: 40%; opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
   16% { offset-distance: 100%; opacity: 1; }
   16.1%, 100% { offset-distance: 100%; opacity: 0; }
 }
 @keyframes beam-in {
   0% { stroke-dashoffset: 26; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  7% { stroke-dashoffset: -26; }
-  12% { stroke-dashoffset: -28; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  7% { stroke-dashoffset: -12; }
+  12% { stroke-dashoffset: -14; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
   17%, 100% { stroke-dashoffset: -101; }
 }
-@keyframes flash {
-  0%, 15% { opacity: 0; }
-  17% { opacity: 1; }
-  30%, 100% { opacity: 0; }
+@keyframes pulse {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fan {
+  to { transform: rotate(360deg); }
 }
 @keyframes node-out {
   0%, 16% { offset-distance: 0%; opacity: 0; }
   16.1% { offset-distance: 0%; opacity: 1; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  24% { offset-distance: 46%; opacity: 1; }
-  32% { offset-distance: 49%; opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  24% { offset-distance: 60%; opacity: 1; }
+  32% { offset-distance: 62%; opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
   37% { offset-distance: 100%; opacity: 0; }
   100% { offset-distance: 100%; opacity: 0; }
 }
 @keyframes beam-out {
   0%, 16.1% { stroke-dashoffset: 26; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  24% { stroke-dashoffset: -20; }
-  32% { stroke-dashoffset: -23; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  24% { stroke-dashoffset: -34; }
+  32% { stroke-dashoffset: -36; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
   37%, 100% { stroke-dashoffset: -101; }
 }
 

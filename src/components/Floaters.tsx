@@ -3,9 +3,9 @@ import { CubeGlow, CubeLines } from "@/components/Cube";
 
 // How far down the page, which side, how far out from the text (0 to 1), size in pixels, and strength of the parallax.
 const cubes = [
-  { down: 0.13, side: 1, out: 0.45, size: 120, depth: 0.25 },
-  { down: 0.2, side: -1, out: 0.6, size: 84, depth: 0.1 },
-  { down: 0.29, side: -1, out: 0.35, size: 136, depth: 0.3 },
+  { down: 0.05, side: 1, out: 0.45, size: 120, depth: 0.25 },
+  { down: 0.14, side: -1, out: 0.6, size: 84, depth: 0.1 },
+  { down: 0.25, side: -1, out: 0.35, size: 136, depth: 0.3 },
   { down: 0.36, side: 1, out: 0.65, size: 72, depth: 0.08 },
   { down: 0.45, side: 1, out: 0.4, size: 128, depth: 0.25 },
   { down: 0.53, side: -1, out: 0.65, size: 76, depth: 0.1 },
@@ -48,7 +48,7 @@ const Floaters = () => {
         moving = true;
         return next;
       });
-      setView({ scroll, middle: scroll + window.innerHeight / 2, page: box.current!.clientHeight, hover });
+      setView({ scroll, middle: scroll + window.innerHeight / 2 - (box.current!.getBoundingClientRect().top + window.scrollY), page: box.current!.clientHeight, hover });
       if (scroll !== window.scrollY || moving) frame = requestAnimationFrame(tick);
     };
     const wake = () => {
