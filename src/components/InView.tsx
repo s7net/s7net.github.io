@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 // Runs the .anim elements inside it only while they are on screen.
-const InView = ({ children }: { children: ReactNode }) => {
+const InView = ({ children, className }: { children: ReactNode; className?: string }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
@@ -13,7 +13,7 @@ const InView = ({ children }: { children: ReactNode }) => {
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={ref} data-inview={inView}>{children}</div>;
+  return <div ref={ref} data-inview={inView} className={className}>{children}</div>;
 };
 
 export default InView;

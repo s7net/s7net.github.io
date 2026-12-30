@@ -1,3 +1,4 @@
+import Tilt from "@/components/Tilt";
 import monitorflare from "@/assets/monitorflare.webp";
 import linuxcmd from "@/assets/linuxcmd.webp";
 import ghabooli from "@/assets/ghabooli.webp";
@@ -42,12 +43,14 @@ const Projects = () => (
           id={p.id}
           className={`bg-background p-4 sm:p-5 ${i === 0 ? "md:col-span-2 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-6" : ""}`}
         >
+          <Tilt>
           <img
             src={p.image}
             alt={p.alt}
             loading="lazy"
             className={`w-full rounded-lg border object-cover object-top ${i === 0 ? "aspect-[4/3]" : "aspect-[2/1]"}`}
           />
+          </Tilt>
           <div className={i === 0 ? "mt-6 md:mt-0" : "mt-6"}>
             <h3 className="title-sm">{p.name}</h3>
             <p className="mt-3 max-w-[56ch] leading-6 text-muted-foreground">{p.text}</p>

@@ -156,6 +156,42 @@
     animation: flash 10s linear var(--delay) infinite both;
   }
 
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tilt {
+      perspective: 900px;
+    }
+    .tilt-card {
+      position: relative;
+      transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 0.5rem;
+      opacity: 0;
+      transition: opacity 300ms;
+      background: radial-gradient(circle at calc(50% + var(--tx, 0) * 100%) calc(50% + var(--ty, 0) * 100%), rgb(255 255 255 / 0.22), transparent 55%);
+    }
+    .tilt:hover .tilt-card {
+      transform: rotateX(calc(var(--ty, 0) * -14deg)) rotateY(calc(var(--tx, 0) * 18deg)) translateZ(24px);
+    }
+    .tilt:hover .tilt-card::after {
+      opacity: 1;
+    }
+  }
+
+  /* Sections swing up out of the depth as they enter and fold away as they leave. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .roll {
+        animation: roll-in linear both, roll-out linear forwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry min(100%, 26rem), exit calc(100% - 22rem) exit 100%;
+      }
+    }
+  }
+
   .typed {
     animation: typed var(--time, 900ms) steps(var(--steps)) both;
   }
@@ -196,6 +232,16 @@
       animation: none;
     }
   }
+}
+
+/* Both hinge on the edge nearest the middle of the screen, so links still land on the heading. */
+@keyframes roll-in {
+  from { transform-origin: 50% 0; transform: perspective(1100px) rotateX(-42deg) scale(0.9); opacity: 0.15; }
+  to { transform-origin: 50% 0; transform: perspective(1100px) rotateX(0deg) scale(1); opacity: 1; }
+}
+@keyframes roll-out {
+  from { transform-origin: 50% 100%; transform: perspective(1100px) rotateX(0deg) scale(1); opacity: 1; }
+  to { transform-origin: 50% 100%; transform: perspective(1100px) rotateX(38deg) scale(0.9); opacity: 0.15; }
 }
 
 /* A job rushes in, waits with its label, then dives into the cube. */

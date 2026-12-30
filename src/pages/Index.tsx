@@ -1,3 +1,4 @@
+import Floaters from "@/components/Floaters";
 import InView from "@/components/InView";
 import Nav from "@/components/Nav";
 import Header from "@/components/Header";
@@ -13,12 +14,13 @@ import Contact from "@/components/Contact";
 const sections = [Activity, About, SkillIcons, Services, Projects, Tools, Timeline];
 
 const Index = () => (
-  <div className="overflow-x-clip">
+  <div className="relative overflow-x-clip">
+    <Floaters />
     <Nav />
     <InView><Header /></InView>
     <main className="frame">
       {sections.map((Section, i) => (
-        <InView key={i}>
+        <InView key={i} className="roll">
           <div aria-hidden className="hatch" />
           <Section />
         </InView>
