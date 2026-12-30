@@ -3,7 +3,6 @@ import { Globe, Terminal } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
 import Cube from "@/components/Cube";
 import Note from "@/components/Note";
-import avatar from "@/assets/avatar.webp";
 
 const details = [
   { icon: <Terminal size={15} aria-hidden />, text: "DevOps engineer" },
@@ -20,22 +19,22 @@ const Header = () => (
     <div className="line-t relative flex items-stretch bg-background">
       <div className="shrink-0 border-r p-1.5">
         <img
-          src={avatar}
+          src="/amirhossein-soleimani.webp"
           alt="AmirHossein Soleimani's profile picture: a person lighting up the night sky with a torch"
           width="320"
           height="320"
           className="h-24 w-24 rounded-full ring-1 ring-border sm:h-36 sm:w-36"
         />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <h1 className="flex flex-1 items-center whitespace-nowrap px-4 py-3 font-mono text-[clamp(1.375rem,7.2vw,3.75rem)] font-medium leading-none tracking-[-0.05em] sm:px-5">
+      <h1 className="flex min-w-0 flex-1 flex-col">
+        <span className="flex flex-1 items-center whitespace-nowrap px-4 py-3 font-mono text-[clamp(1.375rem,7.2vw,3.75rem)] font-medium leading-none tracking-[-0.05em] sm:px-5">
           <span className="anim typed inline-block" style={{ "--steps": 13 } as CSSProperties}>~/AmirHossein</span>
           <span aria-hidden className="anim caret" />
-        </h1>
-        <p className="border-t px-4 py-2 text-sm text-muted-foreground sm:px-5 sm:text-base">
+        </span>{" "}
+        <span className="border-t px-4 font-normal tracking-normal py-2 text-sm text-muted-foreground sm:px-5 sm:text-base">
           I'm AmirHossein Soleimani. I run Linux servers and build tools for them.
-        </p>
-      </div>
+        </span>
+      </h1>
     </div>
 
     <div aria-hidden className="hatch" />

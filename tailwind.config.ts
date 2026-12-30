@@ -8,6 +8,8 @@ export default {
 		"./components/**/*.{ts,tsx}",
 		"./app/**/*.{ts,tsx}",
 		"./src/**/*.{ts,tsx}",
+		// Nothing on the site uses these yet. Remove this line when something does.
+		"!./src/components/ui/**",
 	],
 	prefix: "",
 	theme: {
@@ -20,7 +22,7 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['"Geist Variable"', 'system-ui', 'sans-serif'],
+				sans: ['"Geist Variable"', '"Vazirmatn Variable"', 'system-ui', 'sans-serif'],
 				mono: ['"Geist Mono Variable"', 'ui-monospace', 'monospace'],
 				hand: ['"Caveat Variable"', 'cursive']
 			},

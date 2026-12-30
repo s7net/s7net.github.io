@@ -4,6 +4,6 @@ import './index.css'
 
 const root = document.getElementById("root")!;
 
-// The build fills #root with the home page. Other addresses get the same file, but show something else.
-if (root.hasChildNodes() && window.location.pathname === "/") hydrateRoot(root, <App />);
+// The build fills #root on these two pages. Other addresses may get the home page's file, but show something else.
+if (root.hasChildNodes() && ["/", "/fa/"].includes(window.location.pathname)) hydrateRoot(root, <App />);
 else createRoot(root).render(<App />);

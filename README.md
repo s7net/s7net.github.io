@@ -33,12 +33,13 @@ React, TypeScript, Vite and Tailwind CSS.
 | Path | What is in it |
 | --- | --- |
 | `src/pages/Index.tsx` | The order of the sections |
+| `src/pages/Fa.tsx` | The Persian page at `/fa/` |
 | `src/components` | One file for each section and drawing |
 | `src/hooks/use-fold.ts` | The folding effect while scrolling |
 | `src/index.css` | Colours, type and animations |
 | `index.html` | Title, description and structured data for search engines |
 | `scripts/contributions.mjs` | Fetches the GitHub contribution graph before each build |
-| `scripts/prerender.mjs` | Writes the page's text into the built HTML, so it can be read without JavaScript |
+| `scripts/prerender.mjs` | Writes both pages' text into the built HTML, so it can be read without JavaScript, and sets the Persian page's title and description |
 | `functions/_middleware.js` | Redirects the site's other addresses to s7net.ir |
 
 ## Publishing

@@ -23,6 +23,11 @@ const Nav = () => (
             </a>
           </li>
         ))}
+        <li>
+          <a href="/fa/" lang="fa" hrefLang="fa" className="block rounded px-1.5 py-2.5 text-muted-foreground transition-colors hover:text-foreground sm:px-3">
+            فارسی
+          </a>
+        </li>
       </ul>
     </div>
   </nav>

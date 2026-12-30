@@ -1,0 +1,179 @@
+import BrandIcon from "@/components/BrandIcon";
+import Cube from "@/components/Cube";
+import Floaters from "@/components/Floaters";
+import InView from "@/components/InView";
+import Logo from "@/components/Logo";
+import Wordmark from "@/components/Wordmark";
+import monitorflare from "@/assets/monitorflare.webp";
+import linuxcmd from "@/assets/linuxcmd.webp";
+import ghabooli from "@/assets/ghabooli.webp";
+
+const jobs = [
+  { when: "اکنون", name: "کسب‌وکار شخصی", text: "از وقتی از ایران‌سرور بیرون آمدم برای خودم کار می‌کنم." },
+  { when: "۱ سال", name: "ایران‌سرور", text: "یک سال کامل در این شرکت میزبانی وب کار کردم." },
+];
+
+const services = [
+  { title: "راه‌اندازی سرور", text: "نصب، پیکربندی و ایمن‌سازی سرورهای لینوکسی، ابری یا اختصاصی." },
+  { title: "انتشار خودکار", text: "بیلد، تست و انتشار خودکار با GitHub Actions یا GitLab CI." },
+  { title: "زیرساخت به‌صورت کد", text: "محیط‌های تکرارپذیر با Docker، Kubernetes، Terraform و Ansible." },
+  { title: "مانیتورینگ و هشدار", text: "متریک، لاگ و صفحهٔ وضعیت، همراه با پیام وقتی چیزی از کار می‌افتد." },
+  { title: "بکاپ قابل بازگردانی", text: "بکاپ رمزنگاری‌شده و زمان‌بندی‌شده از دیتابیس و فایل‌ها، بیرون از سرور." },
+  { title: "شبکه و کلادفلر", text: "فایروال، تونل، DNS، SSL و انتقال دامنه بین حساب‌ها." },
+];
+
+const projects = [
+  {
+    name: "MonitorFlare",
+    image: monitorflare,
+    alt: "صفحهٔ وضعیت MonitorFlare با آپتایم ۲۴ ساعت گذشته",
+    text: "سایت، پورت، DNS و تاریخ انقضای SSL را بررسی می‌کند و در تلگرام، دیسکورد یا اسلک خبر می‌دهد. روی حساب کلادفلر خودتان اجرا می‌شود و سروری برای نگهداری ندارد. این نسخه فورک من از ByteHolic/MonitorFlare است و ایجنت آن را برای متریک سرور با Rust نوشته‌ام.",
+    href: "https://monitorflare-installer.pages.dev",
+    action: "نصب MonitorFlare",
+  },
+  {
+    name: "LinuxCMD",
+    image: linuxcmd,
+    alt: "صفحهٔ اصلی LinuxCMD با پنگوئن و ترمینال داخل مرورگر",
+    text: "مرجع فارسی لینوکس: بیش از ۱۶۹۰ دستور با توضیح تک‌تک گزینه‌ها، مأموریت‌های تمرینی و ترمینال شبیه‌سازی‌شده در مرورگر.",
+    href: "https://linux-cmd-one.vercel.app",
+    action: "باز کردن LinuxCMD",
+  },
+  {
+    name: "Ghabooli",
+    image: ghabooli,
+    alt: "سه صفحه از بازی آموزش آیین‌نامهٔ قبولی",
+    text: "آیین‌نامهٔ رانندگی ایران را با بازی یاد می‌دهد: ۲۸۳ تابلو، صحنه‌های حق تقدم و آزمون‌های کامل آزمایشی. آفلاین کار می‌کند و حساب کاربری نمی‌خواهد.",
+    href: "https://ghabooli.pages.dev",
+    action: "بازی قبولی",
+  },
+];
+
+const title = "section-title !tracking-normal";
+
+/** The Persian page at /fa/. Letter spacing stays normal here, because Persian letters join. */
+const Fa = () => (
+  <div lang="fa" dir="rtl" className="relative overflow-x-clip">
+    <Floaters />
+    <nav aria-label="اصلی" className="sticky top-0 z-20 border-b bg-background">
+      <div className="relative mx-auto flex h-14 max-w-[800px] items-center justify-between px-4 sm:px-5">
+        <a href="/fa/" dir="ltr" className="flex items-center gap-2 rounded py-2 font-mono text-sm font-medium sm:text-base">
+          ~/AmirHossein
+          <Logo className="h-5 w-5" />
+        </a>
+        <ul className="flex gap-4 text-sm text-muted-foreground">
+          <li><a href="#work" className="block py-2.5 hover:text-foreground">پروژه‌ها</a></li>
+          <li><a href="#contact" className="block py-2.5 hover:text-foreground">تماس</a></li>
+          <li><a href="/" lang="en" hrefLang="en" className="block py-2.5 hover:text-foreground">English</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <InView>
+      <header className="frame relative">
+        <div dir="ltr"><Cube /></div>
+        <div className="line-t relative flex items-stretch bg-background">
+          <div className="shrink-0 border-l p-1.5">
+            <img
+              src="/amirhossein-soleimani.webp"
+              alt="عکس پروفایل امیرحسین سلیمانی: کسی که با چراغ‌قوه آسمان شب را روشن کرده"
+              width="320"
+              height="320"
+              className="h-24 w-24 rounded-full ring-1 ring-border sm:h-36 sm:w-36"
+            />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <h1 className="flex flex-1 items-center px-4 py-3 text-[clamp(1.375rem,7vw,3.5rem)] font-semibold leading-tight sm:px-5">
+              امیرحسین سلیمانی
+            </h1>
+            <p className="border-t px-4 py-2 text-sm text-muted-foreground sm:px-5 sm:text-base">
+              مهندس DevOps، معروف به s7net
+            </p>
+          </div>
+        </div>
+      </header>
+    </InView>
+
+    <main className="frame">
+      <div aria-hidden className="hatch" />
+      <section id="about">
+        <h2 className={title}>درباره من</h2>
+        <div className="space-y-4 p-4 leading-8 text-muted-foreground sm:p-5">
+          <p className="text-foreground">
+            من امیرحسین سلیمانی هستم (<span lang="en" dir="ltr">AmirHossein Soleimani</span>)، مهندس DevOps، و
+            در اینترنت با نام s7net شناخته می‌شوم. سرورهای لینوکسی را مدیریت می‌کنم، کارهای دور و برشان را
+            خودکار می‌کنم و ابزارهایی را که در این مسیر می‌سازم منتشر می‌کنم. برنامه‌های آموزشی هم می‌سازم.
+          </p>
+          <p>
+            کار من ساخت، استقرار، مانیتورینگ، بکاپ و اتصال سرورهای ابری و اختصاصی به هم است. وقتی ببینم کاری را
+            دو بار انجام می‌دهم، برایش اسکریپت می‌نویسم؛ معمولاً با Bash ساده، چون روی هر سروری بدون نصب چیزی اجرا می‌شود.
+          </p>
+        </div>
+      </section>
+
+      <div aria-hidden className="hatch" />
+      <section id="experience">
+        <h2 className={title}>سابقه کاری</h2>
+        <ol className="divide-y">
+          {jobs.map(({ when, name, text }) => (
+            <li key={name} className="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[6rem_1fr]">
+              <span className="px-4 py-4 text-muted-foreground sm:px-5">{when}</span>
+              <div className="px-4 py-4 sm:border-r sm:px-5">
+                <h3 className="font-semibold">{name}</h3>
+                <p className="mt-1 text-muted-foreground">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div aria-hidden className="hatch" />
+      <section id="services">
+        <h2 className={title}>در چه کارهایی کمک می‌کنم</h2>
+        <ul className="grid gap-px bg-border sm:grid-cols-2">
+          {services.map(({ title, text }) => (
+            <li key={title} className="bg-background p-4 sm:p-5">
+              <h3 className="font-semibold">{title}</h3>
+              <p className="mt-2 leading-7 text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div aria-hidden className="hatch" />
+      <section id="work">
+        <h2 className={title}>پروژه‌ها</h2>
+        <div className="divide-y">
+          {projects.map((p) => (
+            <article key={p.name} className="grid gap-5 p-4 sm:grid-cols-2 sm:items-center sm:p-5">
+              <img src={p.image} alt={p.alt} loading="lazy" className="aspect-[16/10] w-full rounded-lg border object-cover object-top" />
+              <div>
+                <h3 className="text-xl font-semibold">{p.name}</h3>
+                <p className="mt-3 leading-7 text-muted-foreground">{p.text}</p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <a href={p.href} className="btn btn-quiet">{p.action}</a>
+                  <a href={`https://github.com/s7net/${p.name}`} className="text-link">{p.name} در گیت‌هاب</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <div aria-hidden className="hatch" />
+    </main>
+
+    <footer id="contact">
+      <div className="frame px-4 py-16 text-center sm:py-20">
+        <h2 className="title-lg !tracking-normal">سرورتان مشکلی دارد؟</h2>
+        <p className="mx-auto mt-4 max-w-[50ch] leading-7 text-muted-foreground">در تلگرام به من پیام بدهید.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="https://t.me/s7net" className="btn btn-main"><BrandIcon name="telegram" /> پیام در تلگرام</a>
+          <a href="https://github.com/s7net" className="btn btn-quiet"><BrandIcon name="github" /> گیت‌هاب من</a>
+        </div>
+      </div>
+      <div dir="ltr" className="border-t"><Wordmark /></div>
+    </footer>
+  </div>
+);
+
+export default Fa;
