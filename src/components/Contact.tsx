@@ -1,49 +1,44 @@
+import { Github, Send } from "lucide-react";
+import Logo from "@/components/Logo";
 
-import { Mail, Phone, MapPin, Download } from 'lucide-react';
+const footerLinks = [
+  ["Telegram", "https://t.me/s7net"],
+  ["GitHub", "https://github.com/s7net"],
+  ["Source of this site", "https://github.com/s7net/s7net.github.io"],
+];
 
-const Contact = () => {
-  return (
-    <section className="py-16 px-6 bg-gradient-to-r from-teal-600 to-teal-800 text-white">
-      <div className="max-w-4xl mx-auto text-center">
-        <div className="animate-fade-in">
-          <h2 className="text-3xl font-bold mb-8">Let's Connect</h2>
-          <p className="text-xl text-teal-100 mb-12 max-w-2xl mx-auto">
-            I'm always interested in discussing new opportunities, interesting projects, 
-            or just talking about DevOps and cloud technologies.
-          </p>
-          
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <div className="flex flex-col items-center">
-              <div className="bg-teal-700 p-4 rounded-full mb-4">
-                <Mail size={24} />
-              </div>
-              <h3 className="font-semibold mb-2">Email</h3>
-              <p className="text-teal-100">alex.rodriguez@email.com</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="bg-teal-700 p-4 rounded-full mb-4">
-                <Phone size={24} />
-              </div>
-              <h3 className="font-semibold mb-2">Phone</h3>
-              <p className="text-teal-100">+1 (555) 123-4567</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="bg-teal-700 p-4 rounded-full mb-4">
-                <MapPin size={24} />
-              </div>
-              <h3 className="font-semibold mb-2">Location</h3>
-              <p className="text-teal-100">San Francisco, CA</p>
-            </div>
-          </div>
-          
-          <button className="bg-white text-teal-700 px-8 py-3 rounded-lg font-semibold hover:bg-teal-50 transition-colors flex items-center gap-2 mx-auto">
-            <Download size={20} />
-            Download Resume
-          </button>
-        </div>
+const Contact = () => (
+  <footer id="contact">
+    <div className="frame px-4 py-16 text-center sm:py-20">
+    <h2 className="title-lg">Have a server problem?</h2>
+    <p className="mx-auto mt-4 max-w-[50ch] leading-7 text-muted-foreground">
+      Send me a message on Telegram. For bugs in a tool, open an issue on its repository.
+    </p>
+    <div className="mt-6 flex flex-wrap justify-center gap-3">
+      <a href="https://t.me/s7net" className="btn btn-main">
+        <Send size={16} aria-hidden /> Message me on Telegram
+      </a>
+      <a href="https://github.com/s7net" className="btn btn-quiet">
+        <Github size={16} aria-hidden /> See my GitHub
+      </a>
+    </div>
+    </div>
+    <div className="border-t">
+      <div className="frame flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 text-sm text-muted-foreground sm:px-5">
+        <span className="flex items-center gap-2 font-mono text-foreground">
+          ~/AmirHossein
+          <Logo className="h-4 w-4" />
+        </span>
+        <ul className="flex flex-wrap gap-x-5">
+          {footerLinks.map(([label, href]) => (
+            <li key={label}>
+              <a href={href} className="block rounded py-1.5 transition-colors hover:text-foreground">{label}</a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Contact;

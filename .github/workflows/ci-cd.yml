@@ -6,6 +6,9 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  # Weekly rebuild keeps the GitHub contribution graph current.
+  schedule:
+    - cron: '17 4 * * 1'
 
 permissions:
   contents: write

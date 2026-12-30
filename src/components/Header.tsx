@@ -1,68 +1,54 @@
+import { Github, Globe, Send, Terminal } from "lucide-react";
+import Cube from "@/components/Cube";
+import Note from "@/components/Note";
+import avatar from "@/assets/avatar.webp";
 
-import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+const details = [
+  { icon: Terminal, text: "DevOps engineer" },
+  { icon: Github, text: "s7net", href: "https://github.com/s7net" },
+  { icon: Globe, text: "s7net.github.io", href: "https://s7net.github.io" },
+  { icon: Send, text: "@s7net", href: "https://t.me/s7net" },
+];
 
-const Header = () => {
-  return (
-    <header className="bg-gradient-to-r from-teal-600 to-teal-800 text-white py-16 px-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="animate-fade-in">
-          <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-8">
-            <div className="flex-1">
-              <h1 className="text-5xl font-bold mb-4">Alex Rodriguez</h1>
-              <h2 className="text-2xl text-teal-100 mb-6">Senior DevOps Engineer</h2>
-              <p className="text-lg text-teal-50 mb-8 max-w-2xl leading-relaxed">
-                Passionate DevOps engineer with 7+ years of experience building scalable infrastructure, 
-                implementing CI/CD pipelines, and fostering collaborative development environments.
-              </p>
-            </div>
-            
-            <div className="flex-shrink-0">
-              <Avatar className="w-48 h-48 border-4 border-teal-300">
-                <AvatarImage 
-                  src="https://avatars.githubusercontent.com/u/148908703?w=400&h=400&fit=crop&crop=face" 
-                  alt="Alex Rodriguez Profile Picture"
-                  className="object-cover"
-                />
-                <AvatarFallback className="text-6xl font-bold text-teal-700 bg-teal-100">
-                  AR
-                </AvatarFallback>
-              </Avatar>
-            </div>
-          </div>
-          
-          <div className="flex flex-wrap gap-6 items-center">
-            <div className="flex items-center gap-2 text-teal-100">
-              <MapPin size={18} />
-              <span>San Francisco, CA</span>
-            </div>
-            <div className="flex items-center gap-2 text-teal-100">
-              <Mail size={18} />
-              <span>alex.rodriguez@email.com</span>
-            </div>
-            <div className="flex gap-4">
-              <a 
-                href="https://github.com" 
-                className="p-2 bg-teal-700 rounded-full hover:bg-teal-600 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Github size={20} />
-              </a>
-              <a 
-                href="https://linkedin.com" 
-                className="p-2 bg-teal-700 rounded-full hover:bg-teal-600 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Linkedin size={20} />
-              </a>
-            </div>
-          </div>
-        </div>
+const Header = () => (
+  <header className="frame relative">
+    <Cube />
+    <Note side="right" className="top-32">follows your cursor</Note>
+
+    <div className="line-t relative flex items-stretch bg-background">
+      <div className="shrink-0 border-r p-1.5">
+        <img
+          src={avatar}
+          alt="AmirHossein's profile picture: a person lighting up the night sky with a torch"
+          width="320"
+          height="320"
+          className="h-24 w-24 rounded-full ring-1 ring-border sm:h-36 sm:w-36"
+        />
       </div>
-    </header>
-  );
-};
+      <div className="flex min-w-0 flex-1 flex-col justify-end">
+        <h1 className="border-t px-4 py-1.5 font-mono text-[1.375rem] font-medium tracking-[-0.04em] sm:px-5 sm:py-2 sm:text-4xl">
+          ~/AmirHossein
+        </h1>
+        <p className="border-t px-4 py-2 text-sm text-muted-foreground sm:px-5 sm:text-base">
+          I run Linux servers and build tools for them.
+        </p>
+      </div>
+    </div>
+
+    <div aria-hidden className="hatch" />
+
+    <ul className="grid gap-x-6 gap-y-3 p-4 font-mono text-sm sm:grid-cols-2 sm:p-5">
+      {details.map(({ icon: Icon, text, href }) => (
+        <li key={text} className="flex items-center gap-3">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[6px] border text-muted-foreground">
+            <Icon size={15} aria-hidden />
+          </span>
+          {href ? <a href={href} className="py-1 underline-offset-4 hover:underline">{text}</a> : text}
+        </li>
+      ))}
+    </ul>
+    <Note side="left" className="bottom-6">say hi on Telegram</Note>
+  </header>
+);
 
 export default Header;
