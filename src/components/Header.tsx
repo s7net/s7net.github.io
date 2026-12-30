@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Globe, Terminal } from "lucide-react";
+import Avatar from "@/components/Avatar";
 import BrandIcon from "@/components/BrandIcon";
 import Cube from "@/components/Cube";
 import Note from "@/components/Note";
@@ -18,13 +19,7 @@ const Header = () => (
 
     <div className="line-t relative flex items-stretch bg-background">
       <div className="shrink-0 border-r p-1.5">
-        <img
-          src="/amirhossein-soleimani.webp"
-          alt="AmirHossein Soleimani's profile picture: a person lighting up the night sky with a torch"
-          width="320"
-          height="320"
-          className="h-24 w-24 rounded-full ring-1 ring-border sm:h-36 sm:w-36"
-        />
+        <Avatar alt="AmirHossein Soleimani's profile picture: a person lighting up the night sky with a torch" />
       </div>
       <h1 className="flex min-w-0 flex-1 flex-col">
         <span className="flex flex-1 items-center whitespace-nowrap px-4 py-3 font-mono text-[clamp(1.375rem,7.2vw,3.75rem)] font-medium leading-none tracking-[-0.05em] sm:px-5">

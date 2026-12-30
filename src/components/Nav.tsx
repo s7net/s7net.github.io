@@ -1,9 +1,10 @@
+import { Languages } from "lucide-react";
 import Logo from "@/components/Logo";
 
 const links = [
   { href: "#about", label: "About", wideOnly: true },
   { href: "#work", label: "Work" },
-  { href: "#tools", label: "Tools" },
+  { href: "#tools", label: "Tools", wideOnly: true },
   { href: "#timeline", label: "Timeline", wideOnly: true },
   { href: "#contact", label: "Contact" },
 ];
@@ -15,7 +16,7 @@ const Nav = () => (
         ~/AmirHossein
         <Logo className="h-5 w-5" />
       </a>
-      <ul className="-mr-1.5 flex text-sm sm:-mr-3">
+      <ul className="flex items-center text-sm">
         {links.map(({ href, label, wideOnly }) => (
           <li key={href} className={wideOnly ? "hidden sm:block" : undefined}>
             <a href={href} className="block rounded px-1.5 py-2.5 text-muted-foreground transition-colors hover:text-foreground sm:px-3">
@@ -23,9 +24,9 @@ const Nav = () => (
             </a>
           </li>
         ))}
-        <li>
-          <a href="/fa/" lang="fa" hrefLang="fa" className="block rounded px-1.5 py-2.5 text-muted-foreground transition-colors hover:text-foreground sm:px-3">
-            فارسی
+        <li className="ml-2">
+          <a href="/fa/" lang="fa" hrefLang="fa" className="flex items-center gap-1.5 rounded-[6px] border border-foreground/30 px-2.5 py-1.5 text-foreground transition-colors hover:bg-secondary">
+            <Languages size={15} aria-hidden /> فارسی
           </a>
         </li>
       </ul>

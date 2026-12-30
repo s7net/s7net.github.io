@@ -1,3 +1,5 @@
+import { Languages } from "lucide-react";
+import Avatar from "@/components/Avatar";
 import BrandIcon from "@/components/BrandIcon";
 import Cube from "@/components/Cube";
 import Floaters from "@/components/Floaters";
@@ -61,10 +63,10 @@ const Fa = () => (
           ~/AmirHossein
           <Logo className="h-5 w-5" />
         </a>
-        <ul className="flex gap-4 text-sm text-muted-foreground">
+        <ul className="flex items-center gap-4 text-sm text-muted-foreground">
           <li><a href="#work" className="block py-2.5 hover:text-foreground">پروژه‌ها</a></li>
           <li><a href="#contact" className="block py-2.5 hover:text-foreground">تماس</a></li>
-          <li><a href="/" lang="en" hrefLang="en" className="block py-2.5 hover:text-foreground">English</a></li>
+          <li><a href="/" lang="en" hrefLang="en" className="flex items-center gap-1.5 rounded-[6px] border border-foreground/30 px-2.5 py-1.5 text-foreground transition-colors hover:bg-secondary"><Languages size={15} aria-hidden /> English</a></li>
         </ul>
       </div>
     </nav>
@@ -74,13 +76,7 @@ const Fa = () => (
         <div dir="ltr"><Cube /></div>
         <div className="line-t relative flex items-stretch bg-background">
           <div className="shrink-0 border-l p-1.5">
-            <img
-              src="/amirhossein-soleimani.webp"
-              alt="عکس پروفایل امیرحسین سلیمانی: کسی که با چراغ‌قوه آسمان شب را روشن کرده"
-              width="320"
-              height="320"
-              className="h-24 w-24 rounded-full ring-1 ring-border sm:h-36 sm:w-36"
-            />
+            <Avatar alt="عکس پروفایل امیرحسین سلیمانی: کسی که با چراغ‌قوه آسمان شب را روشن کرده" />
           </div>
           <div className="flex min-w-0 flex-1 flex-col">
             <h1 className="flex flex-1 items-center px-4 py-3 text-[clamp(1.375rem,7vw,3.5rem)] font-semibold leading-tight sm:px-5">
