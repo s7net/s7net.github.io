@@ -1,20 +1,53 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
-const CX = 520;
-const CY = 160;
+const CX = 400;
+const CY = 166;
 const SIZE = 78;
 const REST = { yaw: 40, pitch: 32 };
+
+// Each job enters on the left, lights up the cube and leaves on the right.
+const jobs = [
+  { from: "git push", to: "deployed", color: "#52a8ff" },
+  { from: "database", to: "backed up", color: "#ffb224" },
+  { from: "domain", to: "SSL issued", color: "#62c073" },
+  { from: "server down", to: "alert sent", color: "#ff6166" },
+].map((job, i) => {
+  const y = 62 + i * 68;
+  const mid = CY + (y - CY) * 0.3;
+  const curveIn = `H70C230 ${y} 250 ${mid} ${CX} ${mid}`;
+  const curveOut = `M${CX} ${mid}C550 ${mid} 570 ${y} 730 ${y}H`;
+  return {
+    ...job,
+    style: { "--job": job.color, "--delay": `${i * 2.5}s` } as CSSProperties,
+    rail: `M-1600 ${y}${curveIn}${curveOut}2400`,
+    pathIn: `M-60 ${y}${curveIn}`,
+    pathOut: `${curveOut}860`,
+  };
+});
+
+const flow = jobs.map(({ from, to, style, rail, pathIn, pathOut }) => (
+  <g key={from} style={style}>
+    <path d={rail} className="stroke-border" />
+    {[
+      { label: from, d: pathIn, beam: "beam-in", node: "node-in" },
+      { label: to, d: pathOut, beam: "beam-out", node: "node-out" },
+    ].map(({ label, d, beam, node }) => (
+      <g key={node}>
+        <path d={d} pathLength={100} className={`anim beam ${beam}`} />
+        <g className={`anim node ${node}`} style={{ offsetPath: `path("${d}")` }}>
+          <circle r="9" fill="var(--job)" opacity="0.2" />
+          <circle r="3.5" fill="var(--job)" />
+          <text y="-15" textAnchor="middle" className="fill-foreground font-mono text-[19px] sm:text-[13px]">{label}</text>
+        </g>
+      </g>
+    ))}
+  </g>
+));
 
 type Point = [x: number, y: number];
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const list = (points: Point[]) => points.map((p) => p.map((n) => n.toFixed(1)).join()).join(" ");
-
-// Extends the segment a-b far past both ends, for the construction lines.
-const extend = ([ax, ay]: Point, [bx, by]: Point) => {
-  const k = 2000 / Math.hypot(bx - ax, by - ay);
-  return { x1: ax - (bx - ax) * k, y1: ay - (by - ay) * k, x2: ax + (bx - ax) * k, y2: ay + (by - ay) * k };
-};
 
 const Cube = () => {
   const [{ yaw, pitch }, setAngle] = useState(REST);
@@ -74,7 +107,7 @@ const Cube = () => {
       viewBox="0 0 800 320"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden
-      className="block h-56 w-full overflow-visible fill-none [clip-path:inset(0_-100vw)] sm:h-80"
+      className="block h-48 w-full overflow-visible fill-none [clip-path:inset(0_-100vw)] sm:h-80"
     >
       <defs>
         <pattern id="hatch-top" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-55)">
@@ -85,13 +118,7 @@ const Cube = () => {
         </pattern>
       </defs>
 
-      <g className="stroke-border">
-        <line {...extend(near, left)} />
-        <line {...extend(near, right)} />
-        <line {...extend(nearLow, leftLow)} />
-        <line {...extend(nearLow, rightLow)} />
-        <line {...extend(near, nearLow)} />
-      </g>
+      {flow}
 
       <g className="fill-background">
         <polygon points={list([near, left, back, right])} />
@@ -107,10 +134,18 @@ const Cube = () => {
         <path d={`M${hidden}L${back}M${hidden}L${leftLow}M${hidden}L${rightLow}`} />
       </g>
 
+      {jobs.map(({ from, style }) => (
+        <g key={from} style={style} className="anim flash" stroke="var(--job)" fill="var(--job)" strokeWidth="1.5" strokeLinejoin="round">
+          <polygon points={list([near, left, back, right])} fillOpacity="0.5" />
+          <polygon points={list([near, left, leftLow, nearLow])} fillOpacity="0.12" />
+          <polygon points={list([near, right, rightLow, nearLow])} fillOpacity="0.28" />
+        </g>
+      ))}
+
       <g className="hidden fill-muted-foreground font-mono text-[11px] sm:block">
         <path d="M1 14H378M422 14H799M7 10 1 14l6 4M793 10l6 4-6 4" className="fill-none stroke-muted-foreground/60" />
         <text x="400" y="18" textAnchor="middle">800</text>
-        <text x={right[0] + 14} y={right[1] + 4}>{Math.round(yaw)}°</text>
+        <text x={right[0] + 14} y={right[1] - 8}>{Math.round(yaw)}°</text>
         <text x={near[0] + 10} y={nearLow[1] + 18}>{Math.round(pitch)}°</text>
       </g>
     </svg>

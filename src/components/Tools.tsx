@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import { Check, Copy } from "lucide-react";
 
@@ -112,10 +112,17 @@ const Tools = () => (
         >
           <p className="max-w-[60ch] leading-7">{tool.summary}</p>
           <dl className="mb-8 mt-6 divide-y rounded-lg border">
-            {tool.usage.map(([command, does]) => (
+            {tool.usage.map(([command, does], i) => (
               <div key={command} className="px-4 py-3 sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:items-center sm:gap-5">
-                <dt className="break-words font-mono text-sm">{command}</dt>
-                <dd className="text-sm text-muted-foreground">{does}</dd>
+                <dt className="break-words font-mono text-sm">
+                  <span
+                    className="anim typed inline-block"
+                    style={{ "--steps": command.length, "--time": `${command.length * 28}ms`, animationDelay: `${i * 450}ms` } as CSSProperties}
+                  >
+                    {command}
+                  </span>
+                </dt>
+                <dd className="anim fade-in text-sm text-muted-foreground" style={{ animationDelay: `${i * 450 + command.length * 28}ms` }}>{does}</dd>
               </div>
             ))}
           </dl>

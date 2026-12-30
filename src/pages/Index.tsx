@@ -1,3 +1,4 @@
+import InView from "@/components/InView";
 import Nav from "@/components/Nav";
 import Header from "@/components/Header";
 import Activity from "@/components/Activity";
@@ -14,13 +15,13 @@ const sections = [Activity, About, SkillIcons, Services, Projects, Tools, Timeli
 const Index = () => (
   <div className="overflow-x-clip">
     <Nav />
-    <Header />
+    <InView><Header /></InView>
     <main className="frame">
       {sections.map((Section, i) => (
-        <div key={i}>
+        <InView key={i}>
           <div aria-hidden className="hatch" />
           <Section />
-        </div>
+        </InView>
       ))}
       <div aria-hidden className="hatch" />
     </main>

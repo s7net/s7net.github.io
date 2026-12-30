@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Github, Globe, Send, Terminal } from "lucide-react";
 import Cube from "@/components/Cube";
 import Note from "@/components/Note";
@@ -27,7 +28,8 @@ const Header = () => (
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-end">
         <h1 className="border-t px-4 py-1.5 font-mono text-[1.375rem] font-medium tracking-[-0.04em] sm:px-5 sm:py-2 sm:text-4xl">
-          ~/AmirHossein
+          <span className="anim typed inline-block" style={{ "--steps": 13 } as CSSProperties}>~/AmirHossein</span>
+          <span aria-hidden className="anim caret" />
         </h1>
         <p className="border-t px-4 py-2 text-sm text-muted-foreground sm:px-5 sm:text-base">
           I run Linux servers and build tools for them.

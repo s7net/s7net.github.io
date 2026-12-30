@@ -19,7 +19,11 @@ const Activity = () => (
       className="mt-4 w-full"
     >
       {[...data.levels].map((level, i) => (
-        <rect key={i} x={Math.floor(i / 7) * 12} y={(i % 7) * 12} width="10" height="10" rx="2" fill={colors[Number(level)]} />
+        <rect key={i} x={Math.floor(i / 7) * 12} y={(i % 7) * 12} width="10" height="10" rx="2"
+          fill={colors[Number(level)]}
+          className={level === "0" ? undefined : "anim lit"}
+          style={level === "0" ? undefined : { animationDelay: `${Math.floor(i / 7) * 28 + (i % 7) * 20}ms` }}
+        />
       ))}
     </svg>
     <p className="mt-3 text-sm text-muted-foreground">
