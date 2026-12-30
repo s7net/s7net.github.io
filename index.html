@@ -2,20 +2,60 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // GitHub Pages cannot send a 301, so the old address moves visitors on from here.
+      if (location.hostname === "s7net.github.io") location.replace("https://s7net.ir/" + location.hash);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>~/AmirHossein, DevOps engineer</title>
-    <meta name="description" content="I'm AmirHossein, a DevOps engineer. I run Linux servers, automate the work around them, and publish the tools I build." />
-    <meta name="author" content="AmirHossein" />
+    <title>AmirHossein Soleimani (s7net), DevOps engineer | امیرحسین سلیمانی</title>
+    <meta name="description" content="AmirHossein Soleimani (امیرحسین سلیمانی), known online as s7net, is a DevOps engineer who runs Linux servers, automates the work around them and builds open source tools." />
+    <meta name="author" content="AmirHossein Soleimani" />
     <meta name="theme-color" content="#0a0a0a" />
-    <link rel="canonical" href="https://s7net.github.io/" />
+    <link rel="canonical" href="https://s7net.ir/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <meta property="og:title" content="~/AmirHossein, DevOps engineer" />
-    <meta property="og:description" content="I'm AmirHossein, a DevOps engineer. I run Linux servers, automate the work around them, and publish the tools I build." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://s7net.github.io/" />
+    <meta property="og:title" content="AmirHossein Soleimani (s7net), DevOps engineer | امیرحسین سلیمانی" />
+    <meta property="og:description" content="AmirHossein Soleimani (امیرحسین سلیمانی), known online as s7net, is a DevOps engineer who runs Linux servers, automates the work around them and builds open source tools." />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="AmirHossein Soleimani" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta property="og:url" content="https://s7net.ir/" />
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/148908703?s=460" />
     <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://s7net.ir/#website",
+            "url": "https://s7net.ir/",
+            "name": "AmirHossein Soleimani",
+            "alternateName": ["s7net", "امیرحسین سلیمانی"]
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://s7net.ir/#page",
+            "url": "https://s7net.ir/",
+            "isPartOf": { "@id": "https://s7net.ir/#website" },
+            "mainEntity": { "@id": "https://s7net.ir/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://s7net.ir/#person",
+            "name": "AmirHossein Soleimani",
+            "alternateName": ["امیرحسین سلیمانی", "Amir Hossein Soleimani", "s7net"],
+            "url": "https://s7net.ir/",
+            "image": "https://avatars.githubusercontent.com/u/148908703?s=460",
+            "jobTitle": "DevOps engineer",
+            "knowsAbout": ["DevOps", "Linux", "Docker", "Kubernetes", "Terraform", "Ansible", "Cloudflare", "Bash"],
+            "sameAs": ["https://github.com/s7net", "https://t.me/s7net"]
+          }
+        ]
+      }
+    </script>
 
     <!-- Start Single Page Apps for GitHub Pages -->
     <script type="text/javascript">

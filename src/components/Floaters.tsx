@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CubeLines } from "@/components/Cube";
+import { CubeGlow, CubeLines } from "@/components/Cube";
 
 // How far down the page, which side, how far out from the text (0 to 1), size in pixels, and strength of the parallax.
 const cubes = [
@@ -15,34 +15,67 @@ const cubes = [
   { down: 0.86, side: -1, out: 0.55, size: 96, depth: 0.15 },
 ];
 
-/** Small line cubes beside the page. They turn and drift as it scrolls. */
+const colors = ["#52a8ff", "#ffb224", "#62c073", "#ff6166", "#bf7af0"];
+const clamp = (n: number) => Math.max(-1, Math.min(1, n));
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Small line cubes beside the page. They drift as it scrolls, and light up and face the mouse when it is over them. */
 const Floaters = () => {
   const box = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState({ scroll: 0, middle: 0, page: 0 });
+  const [view, setView] = useState({ scroll: 0, middle: 0, page: 0, hover: cubes.map(() => ({ heat: 0, x: 0, y: 0 })) });
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let scroll = window.scrollY;
     let frame = 0;
+    let mouse: { x: number; y: number } | null = null;
+    let hover = cubes.map(() => ({ heat: 0, x: 0, y: 0 }));
 
     const tick = () => {
       frame = 0;
       const gap = window.scrollY - scroll;
       scroll = Math.abs(gap) < 0.5 ? window.scrollY : scroll + gap * 0.14;
-      setView({ scroll, middle: scroll + window.innerHeight / 2, page: box.current!.clientHeight });
-      if (scroll !== window.scrollY) frame = requestAnimationFrame(tick);
+      let moving = false;
+      // Measured here because the cubes sit behind the page, where they get no mouse events of their own.
+      hover = hover.map((old, i) => {
+        const rect = box.current!.children[i].getBoundingClientRect();
+        const x = mouse ? (mouse.x - rect.left - rect.width / 2) / (rect.width / 2) : 9;
+        const y = mouse ? (mouse.y - rect.top - rect.height / 2) / (rect.height / 2) : 9;
+        const over = Math.hypot(x, y) < 1.1;
+        const goal = over ? { heat: 1, x: clamp(x), y: clamp(y) } : { heat: 0, x: old.x, y: old.y };
+        const next = { heat: mix(old.heat, goal.heat, 0.14), x: mix(old.x, goal.x, 0.2), y: mix(old.y, goal.y, 0.2) };
+        if (Math.abs(goal.heat - next.heat) + Math.abs(goal.x - next.x) + Math.abs(goal.y - next.y) < 0.01) return goal;
+        moving = true;
+        return next;
+      });
+      setView({ scroll, middle: scroll + window.innerHeight / 2, page: box.current!.clientHeight, hover });
+      if (scroll !== window.scrollY || moving) frame = requestAnimationFrame(tick);
     };
     const wake = () => {
       frame ||= requestAnimationFrame(tick);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      mouse = { x: e.clientX, y: e.clientY };
+      wake();
+    };
+    const onLeave = () => {
+      mouse = null;
+      wake();
     };
 
     if (still) return;
     const resizer = new ResizeObserver(wake);
     resizer.observe(box.current!);
     window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("pointermove", onMove);
+    document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       resizer.disconnect();
       window.removeEventListener("scroll", wake);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -51,6 +84,14 @@ const Floaters = () => {
     <div ref={box} aria-hidden className="pointer-events-none absolute inset-0 -z-10">
       {cubes.map(({ down, side, out, size, depth }, i) => {
         const turn = view.scroll / 380 + i * 1.9;
+        const { heat, x: lookX, y: lookY } = view.hover[i];
+        const cube = {
+          cx: 0,
+          cy: 0,
+          size: 56,
+          yaw: mix(45 + Math.sin(turn) * 36, 45 - lookX * 38, heat),
+          pitch: mix(32 + Math.cos(turn * 0.8) * 14, 32 + lookY * 22, heat),
+        };
         const drift = view.page && (down * view.page - view.middle) * depth;
         // From the edge of the text column to the edge of the window; on small screens, half outside the window.
         const x = `calc(50% + ${side} * (min(50vw, 400px) + max(0px, 50vw - 400px) * ${out}))`;
@@ -63,10 +104,15 @@ const Floaters = () => {
               top: `${down * 100}%`,
               left: x,
               width: `clamp(56px, 11vw, ${size}px)`,
-              transform: `translate(-50%, -50%) translateY(${drift}px) rotate(${Math.sin(turn * 0.7) * 14}deg)`,
+              transform: `translate(-50%, -50%) translateY(${drift}px) rotate(${Math.sin(turn * 0.7) * 14 * (1 - heat)}deg) scale(${1 + heat * 0.22})`,
             }}
           >
-            <CubeLines cx={0} cy={0} size={56} yaw={45 + Math.sin(turn) * 36} pitch={32 + Math.cos(turn * 0.8) * 14} />
+            <CubeLines {...cube} />
+            {heat > 0 && (
+              <g opacity={heat} fill={colors[i % colors.length]} stroke={colors[i % colors.length]} strokeWidth="1.5" strokeLinejoin="round">
+                <CubeGlow {...cube} />
+              </g>
+            )}
           </svg>
         );
       })}

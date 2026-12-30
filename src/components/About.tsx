@@ -5,7 +5,8 @@ const About = () => (
     <h2 className="section-title">About</h2>
     <div className="space-y-4 p-4 leading-7 text-muted-foreground sm:p-5">
       <p className="text-foreground">
-        I'm a DevOps engineer. I run Linux servers, automate the work around them, and publish the
+        I'm AmirHossein Soleimani (<span lang="fa" dir="rtl">امیرحسین سلیمانی</span>), a DevOps engineer
+        known online as s7net. I run Linux servers, automate the work around them, and publish the
         tools I build along the way. I also make apps that teach people something.
       </p>
       <p>
@@ -15,7 +16,7 @@ const About = () => (
       </p>
       <div className="flex flex-wrap gap-3 pt-2">
         <a href="https://t.me/s7net" className="btn btn-main">
-          <BrandIcon name="telegram" color="currentColor" /> Message me on Telegram
+          <BrandIcon name="telegram" /> Message me on Telegram
         </a>
         <a href="#work" className="btn btn-quiet">See my work</a>
       </div>

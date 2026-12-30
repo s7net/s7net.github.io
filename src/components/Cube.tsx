@@ -8,36 +8,44 @@ const REST = { yaw: 40, pitch: 32 };
 // Each job enters on the left, lights up the cube and leaves on the right.
 const jobs = [
   { from: "git push", to: "deployed", color: "#52a8ff" },
+  { from: "new server", to: "secured", color: "#bf7af0" },
   { from: "database", to: "backed up", color: "#ffb224" },
+  { from: "playbook", to: "configured", color: "#0ac7b4" },
   { from: "domain", to: "SSL issued", color: "#62c073" },
+  { from: "container", to: "running", color: "#00cae6" },
+  { from: "attack", to: "blocked", color: "#f75f8f" },
   { from: "server down", to: "alert sent", color: "#ff6166" },
-].map((job, i) => {
-  const y = 62 + i * 68;
+].map((job, i, all) => {
+  const y = 48 + i * 33;
   const mid = CY + (y - CY) * 0.3;
   const curveIn = `H70C230 ${y} 250 ${mid} ${CX} ${mid}`;
   const curveOut = `M${CX} ${mid}C550 ${mid} 570 ${y} 730 ${y}H`;
+  // Neighbouring rows start far apart in time, so their labels never meet.
+  const delay = (((i * 3) % all.length) * 10) / all.length;
   return {
     ...job,
-    style: { "--job": job.color, "--delay": `${i * 2.5}s` } as CSSProperties,
+    style: { "--job": job.color, "--delay": `${delay}s` } as CSSProperties,
     rail: `M-1600 ${y}${curveIn}${curveOut}2400`,
     pathIn: `M-60 ${y}${curveIn}`,
     pathOut: `${curveOut}860`,
+    // Lower rows leave downhill, so a label above the light would sit on its own trail.
+    labelOut: y > CY ? 26 : -15,
   };
 });
 
-const flow = jobs.map(({ from, to, style, rail, pathIn, pathOut }) => (
+const flow = jobs.map(({ from, to, style, rail, pathIn, pathOut, labelOut }) => (
   <g key={from} style={style}>
     <path d={rail} className="stroke-border" />
     {[
-      { label: from, d: pathIn, beam: "beam-in", node: "node-in" },
-      { label: to, d: pathOut, beam: "beam-out", node: "node-out" },
-    ].map(({ label, d, beam, node }) => (
+      { label: from, d: pathIn, beam: "beam-in", node: "node-in", labelY: -15 },
+      { label: to, d: pathOut, beam: "beam-out", node: "node-out", labelY: labelOut },
+    ].map(({ label, d, beam, node, labelY }) => (
       <g key={node}>
         <path d={d} pathLength={100} className={`anim beam ${beam}`} />
         <g className={`anim node ${node}`} style={{ offsetPath: `path("${d}")` }}>
           <circle r="9" fill="var(--job)" opacity="0.2" />
           <circle r="3.5" fill="var(--job)" />
-          <text y="-15" textAnchor="middle" className="fill-foreground font-mono text-[19px] sm:text-[13px]">{label}</text>
+          <text y={labelY} textAnchor="middle" className="fill-foreground font-mono text-[19px] sm:text-[13px]">{label}</text>
         </g>
       </g>
     ))}
@@ -70,8 +78,22 @@ const corners = (cx: number, cy: number, size: number, yaw: number, pitch: numbe
   };
 };
 
+type CubeProps = { cx: number; cy: number; size: number; yaw: number; pitch: number };
+
+/** Lights up the faces of a cube in the current fill and stroke colour. */
+export const CubeGlow = (props: CubeProps) => {
+  const { near, left, right, back, nearLow, leftLow, rightLow } = corners(props.cx, props.cy, props.size, props.yaw, props.pitch);
+  return (
+    <>
+      <polygon points={list([near, left, back, right])} fillOpacity="0.5" />
+      <polygon points={list([near, left, leftLow, nearLow])} fillOpacity="0.12" />
+      <polygon points={list([near, right, rightLow, nearLow])} fillOpacity="0.28" />
+    </>
+  );
+};
+
 /** The line drawing of the cube. Its hatching is defined once, in the large cube's SVG. */
-export const CubeLines = (props: { cx: number; cy: number; size: number; yaw: number; pitch: number }) => {
+export const CubeLines = (props: CubeProps) => {
   const { near, left, right, back, nearLow, leftLow, rightLow, hidden } = corners(props.cx, props.cy, props.size, props.yaw, props.pitch);
   return (
     <>
@@ -128,7 +150,8 @@ const Cube = () => {
     };
   }, []);
 
-  const { near, left, right, back, nearLow, leftLow, rightLow } = corners(CX, CY, SIZE, yaw, pitch);
+  const cube = { cx: CX, cy: CY, size: SIZE, yaw, pitch };
+  const { near, right, nearLow } = corners(CX, CY, SIZE, yaw, pitch);
 
   return (
     <svg
@@ -148,13 +171,11 @@ const Cube = () => {
 
       {flow}
 
-      <CubeLines cx={CX} cy={CY} size={SIZE} yaw={yaw} pitch={pitch} />
+      <CubeLines {...cube} />
 
       {jobs.map(({ from, style }) => (
         <g key={from} style={style} className="anim flash" stroke="var(--job)" fill="var(--job)" strokeWidth="1.5" strokeLinejoin="round">
-          <polygon points={list([near, left, back, right])} fillOpacity="0.5" />
-          <polygon points={list([near, left, leftLow, nearLow])} fillOpacity="0.12" />
-          <polygon points={list([near, right, rightLow, nearLow])} fillOpacity="0.28" />
+          <CubeGlow {...cube} />
         </g>
       ))}
 

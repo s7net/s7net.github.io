@@ -1,5 +1,5 @@
 import BrandIcon from "@/components/BrandIcon";
-import Logo from "@/components/Logo";
+import Wordmark from "@/components/Wordmark";
 
 const footerLinks = [
   ["Telegram", "https://t.me/s7net"],
@@ -16,28 +16,23 @@ const Contact = () => (
     </p>
     <div className="mt-6 flex flex-wrap justify-center gap-3">
       <a href="https://t.me/s7net" className="btn btn-main">
-        <BrandIcon name="telegram" color="currentColor" /> Message me on Telegram
+        <BrandIcon name="telegram" /> Message me on Telegram
       </a>
       <a href="https://github.com/s7net" className="btn btn-quiet">
         <BrandIcon name="github" /> See my GitHub
       </a>
     </div>
     </div>
-    <div className="border-t">
-      <div className="frame flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 text-sm text-muted-foreground sm:px-5">
-        <span className="flex items-center gap-2 font-mono text-foreground">
-          ~/AmirHossein
-          <Logo className="h-4 w-4" />
-        </span>
-        <ul className="flex flex-wrap gap-x-5">
-          {footerLinks.map(([label, href]) => (
-            <li key={label}>
-              <a href={href} className="block rounded py-1.5 transition-colors hover:text-foreground">{label}</a>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div className="border-y">
+      <ul className="frame flex flex-wrap justify-center gap-x-8 px-4 py-3 text-sm text-muted-foreground">
+        {footerLinks.map(([label, href]) => (
+          <li key={label}>
+            <a href={href} className="block rounded py-1.5 transition-colors hover:text-foreground">{label}</a>
+          </li>
+        ))}
+      </ul>
     </div>
+    <Wordmark />
   </footer>
 );
 
