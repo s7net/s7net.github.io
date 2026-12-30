@@ -1,73 +1,46 @@
-# Welcome to your Lovable project
+# s7net.ir
 
-## Project info
+The personal site of AmirHossein Soleimani (امیرحسین سلیمانی), a DevOps engineer known online as s7net.
 
-**URL**: https://lovable.dev/projects/ca77bf81-923f-4bf3-bc33-f5af1add7ad5
+**[s7net.ir](https://s7net.ir)** · [GitHub](https://github.com/s7net) · [Telegram](https://t.me/s7net)
 
-## How can I edit this code?
+It is a single page with my work, tools, stack, experience and GitHub activity. The cube, the smaller cubes beside the page and the name in the footer are SVG drawings that react to the mouse. No 3D library is involved.
 
-There are several ways of editing your application.
+## Run it
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/ca77bf81-923f-4bf3-bc33-f5af1add7ad5) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+You need Node.js 18 or newer.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+git clone https://github.com/s7net/s7net.github.io.git
+cd s7net.github.io
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The site opens on http://localhost:8080.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the site into `dist` |
+| `npm run preview` | Serves the finished build |
+| `npm run lint` | Checks the code with ESLint |
 
-**Use GitHub Codespaces**
+## How it is built
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+React, TypeScript, Vite and Tailwind CSS.
 
-## What technologies are used for this project?
+| Path | What is in it |
+| --- | --- |
+| `src/pages/Index.tsx` | The order of the sections |
+| `src/components` | One file for each section and drawing |
+| `src/hooks/use-fold.ts` | The folding effect while scrolling |
+| `src/index.css` | Colours, type and animations |
+| `index.html` | Title, description and structured data for search engines |
+| `scripts/contributions.mjs` | Fetches the GitHub contribution graph before each build |
+| `scripts/prerender.mjs` | Writes the page's text into the built HTML, so it can be read without JavaScript |
+| `functions/_middleware.js` | Redirects the site's other addresses to s7net.ir |
 
-This project is built with:
+## Publishing
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/ca77bf81-923f-4bf3-bc33-f5af1add7ad5) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Every push to `main` is built and published by Cloudflare Pages, which serves s7net.ir. A GitHub Actions workflow also publishes to GitHub Pages, where visitors are sent on to s7net.ir. It runs once a week as well, to keep the contribution graph there current.
