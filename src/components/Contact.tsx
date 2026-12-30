@@ -1,4 +1,4 @@
-import { Github, Send } from "lucide-react";
+import BrandIcon from "@/components/BrandIcon";
 import Logo from "@/components/Logo";
 
 const footerLinks = [
@@ -16,10 +16,10 @@ const Contact = () => (
     </p>
     <div className="mt-6 flex flex-wrap justify-center gap-3">
       <a href="https://t.me/s7net" className="btn btn-main">
-        <Send size={16} aria-hidden /> Message me on Telegram
+        <BrandIcon name="telegram" color="currentColor" /> Message me on Telegram
       </a>
       <a href="https://github.com/s7net" className="btn btn-quiet">
-        <Github size={16} aria-hidden /> See my GitHub
+        <BrandIcon name="github" /> See my GitHub
       </a>
     </div>
     </div>

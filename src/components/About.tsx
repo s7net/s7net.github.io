@@ -1,4 +1,4 @@
-import { Send } from "lucide-react";
+import BrandIcon from "@/components/BrandIcon";
 
 const About = () => (
   <section id="about">
@@ -15,7 +15,7 @@ const About = () => (
       </p>
       <div className="flex flex-wrap gap-3 pt-2">
         <a href="https://t.me/s7net" className="btn btn-main">
-          <Send size={16} aria-hidden /> Message me on Telegram
+          <BrandIcon name="telegram" color="currentColor" /> Message me on Telegram
         </a>
         <a href="#work" className="btn btn-quiet">See my work</a>
       </div>

@@ -72,7 +72,7 @@ const Command = ({ text }: { text: string }) => {
 
   return (
     <button type="button" onClick={copy} className="btn btn-main">
-      {status === "copied" ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
+      {status === "copied" ? <Check size={16} color="#62c073" aria-hidden /> : <Copy size={16} aria-hidden />}
       <span aria-live="polite">
         {status === "copied" ? "Copied" : status === "failed" ? "Can't copy" : "Copy install command"}
       </span>

@@ -38,7 +38,7 @@ import {
 import { BrickWall, Cable, Cloud, Database, Globe, Route, Server, Waypoints, type LucideIcon } from "lucide-react";
 
 // Brand logos come from simple-icons; Lucide covers general topics and brands it doesn't carry.
-type Skill = [name: string, icon: SimpleIcon | LucideIcon];
+type Skill = [name: string, icon: SimpleIcon | LucideIcon, color?: string];
 
 const groups: { title: string; skills: Skill[] }[] = [
   {
@@ -55,11 +55,11 @@ const groups: { title: string; skills: Skill[] }[] = [
     title: "Hosting",
     skills: [
       ["Hetzner", siHetzner],
-      ["Azure", Cloud],
+      ["Azure", Cloud, "#3b9eff"],
       ["DigitalOcean", siDigitalocean],
       ["Infomaniak", siInfomaniak],
       ["Cloudflare", siCloudflare],
-      ["Asiatech", Server],
+      ["Asiatech", Server, "#ffb224"],
     ],
   },
   {
@@ -93,11 +93,11 @@ const groups: { title: string; skills: Skill[] }[] = [
   {
     title: "Networking",
     skills: [
-      ["Routing", Route],
-      ["Firewalls", BrickWall],
-      ["Tunnels", Cable],
-      ["Xray Core", Waypoints],
-      ["CDN", Globe],
+      ["Routing", Route, "#ffb224"],
+      ["Firewalls", BrickWall, "#ff6166"],
+      ["Tunnels", Cable, "#62c073"],
+      ["Xray Core", Waypoints, "#a78bfa"],
+      ["CDN", Globe, "#52a8ff"],
     ],
   },
   {
@@ -108,7 +108,7 @@ const groups: { title: string; skills: Skill[] }[] = [
       ["MongoDB", siMongodb],
       ["Redis", siRedis],
       ["SQLite", siSqlite],
-      ["S3", Database],
+      ["S3", Database, "#62c073"],
       ["Rclone", siRclone],
     ],
   },
@@ -125,7 +125,7 @@ const groups: { title: string; skills: Skill[] }[] = [
   },
 ];
 
-const SkillIcon = ({ icon: Icon }: { icon: Skill[1] }) =>
+const SkillIcon = ({ icon: Icon, color }: { icon: Skill[1]; color?: string }) =>
   "path" in Icon ? (
     // Lifts near-black brand colours so they stay visible on the dark page.
     <svg
@@ -138,7 +138,7 @@ const SkillIcon = ({ icon: Icon }: { icon: Skill[1] }) =>
       <path d={Icon.path} />
     </svg>
   ) : (
-    <Icon size={20} strokeWidth={1.75} aria-hidden className="shrink-0 text-muted-foreground" />
+    <Icon size={20} strokeWidth={1.75} color={color} aria-hidden className="shrink-0" />
   );
 
 const SkillIcons = () => (
@@ -149,9 +149,9 @@ const SkillIcons = () => (
       <div key={title} className="bg-background px-4 py-5 sm:px-5">
         <h3 className="text-sm text-muted-foreground">{title}</h3>
         <ul className="mt-4 space-y-3.5">
-          {skills.map(([name, icon]) => (
+          {skills.map(([name, icon, color]) => (
             <li key={name} className="flex items-center gap-3 text-[0.9375rem] font-medium leading-5">
-              <SkillIcon icon={icon} />
+              <SkillIcon icon={icon} color={color} />
               {name}
             </li>
           ))}

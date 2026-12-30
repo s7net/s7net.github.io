@@ -1,14 +1,15 @@
 import type { CSSProperties } from "react";
-import { Github, Globe, Send, Terminal } from "lucide-react";
+import { Globe, Terminal } from "lucide-react";
+import BrandIcon from "@/components/BrandIcon";
 import Cube from "@/components/Cube";
 import Note from "@/components/Note";
 import avatar from "@/assets/avatar.webp";
 
 const details = [
-  { icon: Terminal, text: "DevOps engineer" },
-  { icon: Github, text: "s7net", href: "https://github.com/s7net" },
-  { icon: Globe, text: "s7net.github.io", href: "https://s7net.github.io" },
-  { icon: Send, text: "@s7net", href: "https://t.me/s7net" },
+  { icon: <Terminal size={15} color="#62c073" aria-hidden />, text: "DevOps engineer" },
+  { icon: <BrandIcon name="github" size={15} />, text: "s7net", href: "https://github.com/s7net" },
+  { icon: <Globe size={15} color="#52a8ff" aria-hidden />, text: "s7net.github.io", href: "https://s7net.github.io" },
+  { icon: <BrandIcon name="telegram" size={15} />, text: "@s7net", href: "https://t.me/s7net" },
 ];
 
 const Header = () => (
@@ -40,10 +41,10 @@ const Header = () => (
     <div aria-hidden className="hatch" />
 
     <ul className="grid gap-x-6 gap-y-3 p-4 font-mono text-sm sm:grid-cols-2 sm:p-5">
-      {details.map(({ icon: Icon, text, href }) => (
+      {details.map(({ icon, text, href }) => (
         <li key={text} className="flex items-center gap-3">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[6px] border text-muted-foreground">
-            <Icon size={15} aria-hidden />
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[6px] border">
+            {icon}
           </span>
           {href ? <a href={href} className="py-1 underline-offset-4 hover:underline">{text}</a> : text}
         </li>

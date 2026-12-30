@@ -135,7 +135,7 @@ const Cube = () => {
       viewBox="0 0 800 320"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden
-      className="block h-48 w-full overflow-visible fill-none [clip-path:inset(0_-100vw)] sm:h-80"
+      className="block h-48 min-[480px]:h-64 w-full overflow-visible fill-none [clip-path:inset(0_-100vw)] sm:h-80"
     >
       <defs>
         <pattern id="hatch-top" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-55)">
