@@ -2,6 +2,7 @@ import { Languages } from "lucide-react";
 import Avatar from "@/components/Avatar";
 import BuildStage from "@/components/BuildStage";
 import BrandIcon from "@/components/BrandIcon";
+import Chaos from "@/components/Chaos";
 import Floaters from "@/components/Floaters";
 import InView from "@/components/InView";
 import Logo from "@/components/Logo";
@@ -175,6 +176,9 @@ const Fa = () => (
             ))}
           </ul>
         </section>
+
+        <div aria-hidden className="hatch" />
+        <InView><Chaos fa /></InView>
 
         <div aria-hidden className="hatch" />
         <section id="work">

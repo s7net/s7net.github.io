@@ -1,38 +1,8 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { Box, Left, Right, Top } from "@/components/Iso";
+import { at, poly, range, rows } from "@/lib/iso";
 
-// The board is drawn in millimetres: x runs down to the right, y down to the left, z up.
-const SCALE = 1.2;
-const TURN = Math.SQRT1_2 * SCALE;
-const FLAT = 0.62;
-const TALL = Math.sqrt(1 - FLAT * FLAT) * SCALE;
-const OX = 437;
-const OY = 128;
-
-const at = (x: number, y: number, z = 0) => [OX + (x - y) * TURN, OY + (x + y) * TURN * FLAT - z * TALL];
-const poly = (...points: number[][]) => points.map(([x, y, z]) => at(x, y, z).map((n) => n.toFixed(1)).join()).join(" ");
-
-// Groups whose children are drawn flat on one side of a part, in millimetres.
-const plane = (a: number, b: number, c: number, d: number, origin: number[]) =>
-  `matrix(${[a, b, c, d, ...origin].map((n) => n.toFixed(4)).join(" ")})`;
-type Side = { x: number; y: number; z?: number; children: ReactNode };
-const Top = ({ x, y, z = 0, children }: Side) => <g transform={plane(TURN, TURN * FLAT, -TURN, TURN * FLAT, at(x, y, z))}>{children}</g>;
-/** Faces down-left. Starts at its upper left corner. */
-const Left = ({ x, y, z = 0, children }: Side) => <g transform={plane(TURN, TURN * FLAT, 0, TALL, at(x, y, z))}>{children}</g>;
-/** Faces down-right. Starts at its upper left corner. */
-const Right = ({ x, y, z = 0, children }: Side) => <g transform={plane(TURN, -TURN * FLAT, 0, TALL, at(x, y, z))}>{children}</g>;
-
-type BoxProps = { x: number; y: number; z?: number; w: number; d: number; h: number; tone?: string };
-const Box = ({ x, y, z = 0, w, d, h, tone = "" }: BoxProps) => (
-  <g className={`solid ${tone}`}>
-    <polygon className="face-left" points={poly([x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h])} />
-    <polygon className="face-right" points={poly([x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h])} />
-    <polygon className="face-top" points={poly([x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h])} />
-  </g>
-);
-
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-const rows = (n: number, step: number, line: (offset: number) => string) => range(n).map((i) => line(i * step)).join("");
-
+// Measured in millimetres, like a real ATX board.
 const Fan = ({ r, blades = 9 }: { r: number; blades?: number }) => (
   <>
     <circle r={r} className="glow fill-background" />
@@ -304,17 +274,19 @@ const Motherboard = ({ className }: { className?: string }) => (
       ))}
     </g>
 
-    <BoardBase />
-    <Part step={5} color="#62c073" seat={corners(2, 58, 236, 48)}><Graphics /></Part>
-    <Part step={4} color="#ffb224" seat={corners(88, 132, 82, 22)}><Storage /></Part>
-    <Part step={6} color="#ff6166" seat={corners(2, 177, 11, 56, 11)}><BoardPower /></Part>
-    {range(4).map((i) => (
-      <Part key={i} step={3} late={i} color="#bf7af0" seat={corners(29 + i * 13, 150, 5, 134, 5)}><Stick i={i} /></Part>
-    ))}
-    <Part step={1} color="#52a8ff" seat={corners(99, 189, 42, 42)}><Processor /></Part>
-    <Part step={2} color="#00cae6" seat={corners(84, 174, 72, 72)}><Cooler /></Part>
-    <BoardFront />
-    <Part step={6} late={1} color="#ff6166" seat={corners(175, 277, 24, 13, 11)}><ProcessorPower /></Part>
+    <g transform="translate(437 128)">
+      <BoardBase />
+      <Part step={5} color="#62c073" seat={corners(2, 58, 236, 48)}><Graphics /></Part>
+      <Part step={4} color="#ffb224" seat={corners(88, 132, 82, 22)}><Storage /></Part>
+      <Part step={6} color="#ff6166" seat={corners(2, 177, 11, 56, 11)}><BoardPower /></Part>
+      {range(4).map((i) => (
+        <Part key={i} step={3} late={i} color="#bf7af0" seat={corners(29 + i * 13, 150, 5, 134, 5)}><Stick i={i} /></Part>
+      ))}
+      <Part step={1} color="#52a8ff" seat={corners(99, 189, 42, 42)}><Processor /></Part>
+      <Part step={2} color="#00cae6" seat={corners(84, 174, 72, 72)}><Cooler /></Part>
+      <BoardFront />
+      <Part step={6} late={1} color="#ff6166" seat={corners(175, 277, 24, 13, 11)}><ProcessorPower /></Part>
+    </g>
   </svg>
 );
 

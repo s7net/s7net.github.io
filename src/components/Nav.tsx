@@ -25,8 +25,8 @@ const Nav = () => (
           </li>
         ))}
         <li className="ml-2">
-          <a href="/fa/" lang="fa" hrefLang="fa" className="flex items-center gap-1.5 rounded-[6px] border border-foreground/30 px-2.5 py-1.5 text-foreground transition-colors hover:bg-secondary">
-            <Languages size={15} aria-hidden /> فارسی
+          <a href="/fa/" hrefLang="fa" className="flex items-center gap-1.5 rounded-[6px] border border-foreground/30 px-2.5 py-1.5 text-foreground transition-colors hover:bg-secondary">
+            <Languages size={15} aria-hidden /> Farsi
           </a>
         </li>
       </ul>

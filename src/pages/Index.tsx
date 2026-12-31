@@ -9,12 +9,13 @@ import About from "@/components/About";
 import Experience from "@/components/Experience";
 import SkillIcons from "@/components/SkillIcons";
 import Services from "@/components/Services";
+import Chaos from "@/components/Chaos";
 import Projects from "@/components/Projects";
 import Tools from "@/components/Tools";
 import Timeline from "@/components/Timeline";
 import Contact from "@/components/Contact";
 
-const sections = [Activity, About, Experience, SkillIcons, Services, Projects, Tools, Timeline];
+const sections = [Activity, About, Experience, SkillIcons, Services, Chaos, Projects, Tools, Timeline];
 
 const Index = () => {
   const main = useRef<HTMLElement>(null);
