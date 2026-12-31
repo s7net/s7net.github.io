@@ -4,6 +4,7 @@ import BuildStage from "@/components/BuildStage";
 import BrandIcon from "@/components/BrandIcon";
 import Chaos from "@/components/Chaos";
 import Hall from "@/components/Hall";
+import Journey from "@/components/Journey";
 import OldComputer from "@/components/OldComputer";
 import Floaters from "@/components/Floaters";
 import InView from "@/components/InView";
@@ -202,6 +203,8 @@ const Fa = () => (
             ))}
           </div>
         </section>
+
+        <InView><Journey fa /></InView>
 
         <div aria-hidden className="hatch" />
         <InView><OldComputer fa /></InView>

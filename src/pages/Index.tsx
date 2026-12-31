@@ -11,6 +11,7 @@ import SkillIcons from "@/components/SkillIcons";
 import Services from "@/components/Services";
 import Chaos from "@/components/Chaos";
 import Hall from "@/components/Hall";
+import Journey from "@/components/Journey";
 import OldComputer from "@/components/OldComputer";
 import Projects from "@/components/Projects";
 import Tools from "@/components/Tools";
@@ -18,9 +19,9 @@ import Timeline from "@/components/Timeline";
 import Contact from "@/components/Contact";
 
 const before = [Activity, About, Experience, SkillIcons, Services, Chaos];
-const after = [Projects, Tools, Timeline, OldComputer];
+const after = [Projects, Tools, Timeline];
 
-const fold = (Section: () => JSX.Element, i: number) => (
+const fold = (Section: (props: object) => JSX.Element, i: number) => (
   <InView key={i} className="fold relative">
     <div aria-hidden className="hatch" />
     <Section />
@@ -41,6 +42,8 @@ const Index = () => {
           {before.map(fold)}
           <Hall />
           {after.map(fold)}
+          <InView><Journey /></InView>
+          {fold(OldComputer, 0)}
           <div aria-hidden className="hatch" />
         </main>
       </div>
