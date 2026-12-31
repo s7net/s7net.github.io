@@ -196,7 +196,7 @@
 
   /* The computer on the first screen: see BuildStage and Motherboard. */
   .stage {
-    height: calc(100svh + 260vh);
+    height: calc(100svh + 320vh);
   }
   .board :is(path, rect, circle, polygon) {
     vector-effect: non-scaling-stroke;
@@ -223,14 +223,14 @@
     fill: hsl(0 0% calc(var(--shade) * 0.75));
   }
   .part {
-    --lift: 200;
-    --shown: 0;
+    --lift: 0;
+    --shown: 1;
     opacity: var(--shown);
   }
   .part-body {
     transform: translateY(calc(var(--lift) * -1px));
   }
-  .part:not([data-seated]) .solid {
+  .part[data-lifted] .solid {
     stroke: var(--job);
   }
   .part .solid {
@@ -239,10 +239,11 @@
   .guides {
     stroke: var(--job);
     stroke-dasharray: 3 4;
+    opacity: 0;
     transition: opacity 300ms;
   }
-  .part[data-seated] .guides {
-    opacity: 0;
+  .part[data-lifted] .guides {
+    opacity: 1;
   }
   .wire {
     stroke: hsl(var(--foreground) / 0.5);
@@ -318,13 +319,6 @@
     }
     .stage {
       height: auto;
-    }
-    .part {
-      --lift: 0;
-      --shown: 1;
-    }
-    .guides {
-      opacity: 0;
     }
   }
 }

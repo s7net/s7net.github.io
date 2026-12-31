@@ -189,7 +189,7 @@ const Cooler = () => (
   </>
 );
 
-/** Stands in front of the drop-in parts, so it is drawn after them. */
+/** Stands in front of the removable parts, so it is drawn after them. */
 const BoardFront = () => (
   <>
     <Box x={168} y={170} w={20} d={80} h={18} />
@@ -227,7 +227,7 @@ const ProcessorPower = () => (
   </>
 );
 
-/** A part that drops onto the board: --lift is its height above the seat, set by the stage as the page scrolls. */
+/** A part that comes off the board: --lift is its height above the seat, set by the stage as the page scrolls. */
 const Part = ({ step, late = 0, color, seat, children }: { step: number; late?: number; color: string; seat?: number[][]; children: ReactNode }) => (
   <g data-step={step} data-late={late} className="part" style={{ "--job": color } as CSSProperties}>
     <g className="guides">
@@ -273,7 +273,7 @@ const jobs = [
   };
 });
 
-/** An ATX motherboard as a line drawing. BuildStage drops the parts onto it. */
+/** An ATX motherboard as a line drawing. BuildStage lifts the parts off it. */
 const Motherboard = ({ className }: { className?: string }) => (
   <svg viewBox="55 25 690 490" aria-hidden className={`board fill-none stroke-foreground/60 ${className}`} strokeLinejoin="round">
     <defs>

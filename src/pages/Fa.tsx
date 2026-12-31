@@ -19,14 +19,15 @@ const links = [
   { href: "#contact", label: "تماس", show: "" },
 ];
 
+const intro = { name: "کامل و روشن", text: "اسکرول کنید تا قطعه‌ها یکی‌یکی جدا شوند." };
 const steps = [
-  { name: "مادربرد", text: "اسکرول کنید تا کامپیوتر سرهم شود." },
+  { name: "مادربرد", text: "همهٔ قطعه‌ها به این وصل می‌شوند." },
   { name: "پردازنده", text: "همهٔ دستورها را اجرا می‌کند." },
   { name: "خنک‌کننده", text: "گرمای پردازنده را بیرون می‌برد." },
   { name: "رم", text: "چیزهایی را که الان در حال اجراست نگه می‌دارد." },
   { name: "SSD", text: "داده‌ها را بعد از خاموش شدن هم نگه می‌دارد." },
   { name: "کارت گرافیک", text: "هزاران محاسبهٔ کوچک را هم‌زمان انجام می‌دهد." },
-  { name: "برق", text: "همه چیز وصل و روشن است." },
+  { name: "برق", text: "بدون آن همه چیز خاموش می‌شود." },
 ];
 
 const jobs = [
@@ -109,7 +110,7 @@ const Fa = () => (
 
     <InView>
       <header className="frame relative">
-        <BuildStage steps={steps}>
+        <BuildStage intro={intro} steps={steps}>
           <div className="line-t relative flex items-stretch bg-background">
             <div className="shrink-0 border-l p-1.5">
               <Avatar alt="عکس پروفایل امیرحسین سلیمانی: کسی که با چراغ‌قوه آسمان شب را روشن کرده" />

@@ -12,19 +12,20 @@ const details = [
   { icon: <BrandIcon name="telegram" size={15} />, text: "@s7net", href: "https://t.me/s7net" },
 ];
 
+const intro = { name: "Up and running", text: "Scroll to take the computer apart." };
 const steps = [
-  { name: "Motherboard", text: "Scroll to put the computer together." },
+  { name: "Motherboard", text: "Everything plugs into this." },
   { name: "CPU", text: "Runs every instruction." },
   { name: "Cooler", text: "Carries the heat away from the CPU." },
   { name: "RAM", text: "Holds what is running right now." },
   { name: "SSD", text: "Keeps the data when the power is off." },
   { name: "Graphics card", text: "Does thousands of small sums at once." },
-  { name: "Power", text: "Everything is connected and running." },
+  { name: "Power", text: "Without it, everything goes dark." },
 ];
 
 const Header = () => (
   <header className="frame relative">
-    <BuildStage steps={steps}>
+    <BuildStage intro={intro} steps={steps}>
       <div className="line-t relative flex items-stretch bg-background">
         <div className="shrink-0 border-r p-1.5">
           <Avatar alt="AmirHossein Soleimani's profile picture: a person lighting up the night sky with a torch" />
