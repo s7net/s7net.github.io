@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { rows } from "@/lib/iso";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
+import { Box, Left, Right, Top } from "@/components/Iso";
+import { at, poly, rows, TALL, TILT, TURN } from "@/lib/iso";
 
 type Line = { text: string; href?: string; runs?: string[]; typed?: boolean };
 
@@ -20,8 +21,8 @@ const words = {
     power: "Power",
     ready: "Type help and press Enter.",
     help: ["whoami", "projects", "skills", "contact", "date", "clear", "reboot"],
-    whoami: ["AmirHossein Soleimani, also s7net.", "DevOps engineer. I run Linux servers", "and build tools for them."],
-    skills: ["Linux, Docker, Kubernetes, Terraform,", "Ansible, Nginx, Cloudflare, Bash"],
+    whoami: ["AmirHossein Soleimani, also s7net.", "DevOps engineer. I run Linux servers and build tools for them."],
+    skills: ["Linux, Docker, Kubernetes, Terraform, Ansible, Nginx, Cloudflare, Bash"],
     contact: "Write to me on Telegram:",
     sudo: "You are not in the sudoers file.",
     remove: "Nice try. There is a backup.",
@@ -36,8 +37,8 @@ const words = {
     power: "روشن و خاموش",
     ready: "بنویسید help و Enter بزنید.",
     help: ["whoami", "projects", "skills", "contact", "date", "clear", "reboot"],
-    whoami: ["امیرحسین سلیمانی، معروف به s7net.", "مهندس DevOps؛ سرور لینوکسی مدیریت می‌کنم", "و برایش ابزار می‌سازم."],
-    skills: ["Linux, Docker, Kubernetes, Terraform,", "Ansible, Nginx, Cloudflare, Bash"],
+    whoami: ["امیرحسین سلیمانی، معروف به s7net.", "مهندس DevOps؛ سرور لینوکسی مدیریت می‌کنم و برایش ابزار می‌سازم."],
+    skills: ["Linux, Docker, Kubernetes, Terraform, Ansible, Nginx, Cloudflare, Bash"],
     contact: "در تلگرام به من پیام بدهید:",
     sudo: "شما اجازهٔ sudo ندارید.",
     remove: "تلاش خوبی بود. بکاپ داریم.",
@@ -49,7 +50,7 @@ const words = {
 
 const PROMPT = "C:\\s7net>";
 
-/* ---------- keyboard: rows get wider towards the viewer ---------- */
+/* ---------- the machine, seen from the same corner as the cube in the logo ---------- */
 
 type Key = { id: string; label: string; size: number };
 const letters = (text: string): Key[] => [...text].map((id) => ({ id, label: id.toUpperCase(), size: 1 }));
@@ -61,52 +62,85 @@ const keyRows: Key[][] = [
   [{ id: "Control", label: "", size: 1.6 }, { id: "Alt", label: "", size: 1.4 }, { id: " ", label: "", size: 7 }, { id: "AltGraph", label: "", size: 1.4 }, { id: "Meta", label: "", size: 1.6 }],
 ];
 const UNITS = 13;
-const [TOP, BOTTOM] = [522, 622];
-const edge = (y: number) => {
-  const t = (y - TOP) / (BOTTOM - TOP);
-  return { left: 182 - t * 34, right: 566 + t * 34 };
-};
+const KEYBOARD = { x: 6, y: 256, w: 207, d: 68, h: 7 };
 const keys = keyRows.flatMap((row, r) => {
-  const y1 = TOP + 10 + r * 16.6;
-  const y2 = y1 + 13.6;
   let used = 0;
   return row.map((key) => {
-    const [from, to] = [used / UNITS, (used + key.size) / UNITS];
+    const x = KEYBOARD.x + 6 + used * 15;
     used += key.size;
-    const x = (part: number, y: number) => edge(y).left + 12 + part * (edge(y).right - edge(y).left - 24);
-    const points = [[x(from, y1) + 1.5, y1], [x(to, y1) - 1.5, y1], [x(to, y2) - 1.5, y2], [x(from, y2) + 1.5, y2]];
-    return { ...key, points: points.map((p) => p.map((n) => n.toFixed(1)).join()).join(" "), x: (x(from, y2) + x(to, y2)) / 2, y: y2 - 4 };
+    return { ...key, x, y: KEYBOARD.y + 5 + r * 11.8, w: key.size * 15 - 1.6 };
   });
 });
 
-const Case = () => (
-  <g className="stroke-foreground/70">
-    {/* the tube behind the monitor's front */}
-    <path d="M214 34 250 6H550L586 34Z" fill="#141414" />
-    <path d={rows(9, 26, (o) => `M${296 + o} 12v14`)} className="stroke-foreground/35" />
-    <rect x="176" y="34" width="448" height="332" rx="16" fill="#191919" />
-    <rect x="198" y="54" width="404" height="272" rx="20" fill="#0f0f0f" />
-    <path d="M198 74 176 50M602 74l22-24M198 306l-22 40M602 306l22 40" className="stroke-foreground/20" />
-    <text x="212" y="350" className="fill-muted-foreground stroke-none font-mono text-[13px]">s7net</text>
-    <path d={rows(8, 5, (o) => `M${470 + o} 340v12`)} className="stroke-foreground/40" />
-    {/* stand */}
-    <path d="M318 366H482L500 390H300Z" fill="#111" />
-    {/* the case it stands on */}
-    <path d="M136 402 166 390H634L664 402Z" fill="#141414" />
-    <rect x="136" y="402" width="528" height="92" rx="5" fill="#191919" />
-    <path d={rows(11, 7, (o) => `M158 ${414 + o}h92`)} className="stroke-foreground/35" />
-    <rect x="276" y="414" width="150" height="30" rx="2" fill="#101010" />
-    <path d="M288 429h126M392 422v14h10v-14" />
-    <rect x="276" y="452" width="150" height="30" rx="2" fill="#101010" />
-    <path d="M296 467h84M396 463h14v8h-14z" />
-    <path d="M446 412v72" className="stroke-foreground/25" />
-    <text x="464" y="432" className="fill-foreground stroke-none font-mono text-[15px] font-semibold">S7-486</text>
-    <text x="464" y="448" className="fill-muted-foreground stroke-none font-mono text-[10px]">640K RAM</text>
-    {/* mouse */}
-    <path d="M664 470c44 6 60 26 44 52-8 12-18 14-22 30" />
-    <path d="M664 566c0-12 9-18 21-18s22 6 23 18l3 32c0 12-10 18-24 18s-25-6-25-18Z" fill="#191919" />
-    <path d="M663 578h46M686 548v30" />
-  </g>
+// The monitor is a cube. Its screen is real text, laid over the front of it.
+const CUBE = 230;
+const FLOOR = 14;
+const SCREEN = { x: 17, z: FLOOR + CUBE - 17, w: 196, h: 160 };
+const VIEW = { x: -290, y: -264, w: 498, h: 568 };
+const percent = (n: number) => `${(n * 100).toFixed(3)}%`;
+const [screenX, screenY] = at(SCREEN.x, CUBE, SCREEN.z);
+/** One millimetre of the drawing, in page units. */
+const mm = (n: number) => `calc(100cqw * ${n} / ${VIEW.w})`;
+const screenStyle: CSSProperties = {
+  left: percent((screenX - VIEW.x) / VIEW.w),
+  top: percent((screenY - VIEW.y) / VIEW.h),
+  width: mm(SCREEN.w),
+  height: mm(SCREEN.h),
+  transform: `matrix(${TURN}, ${TILT}, 0, ${TALL}, 0, 0)`,
+  transformOrigin: "0 0",
+};
+
+const Tower = () => (
+  <>
+    <Box x={-96} y={10} z={0} w={80} d={220} h={212} />
+    <Top x={-96} y={10} z={212}><path d={rows(12, 6, (o) => `M14 ${120 + o}h52`)} className="stroke-foreground/35" /></Top>
+    <Left x={-96} y={230} z={212}>
+      <path d="M4 4H76V208H4Z" className="stroke-foreground/25" />
+      <g className="fill-background">
+        <path d="M9 10H71V30H9ZM9 34H71V54H9ZM9 60H71V74H9Z" />
+      </g>
+      <path d="M13 22H67M55 26h8M13 46H67M40 41v10h7V41M15 67H58M61 65h6v5h-6z" />
+      <text x="10" y="94" className="fill-foreground stroke-none font-mono text-[13px] font-semibold">S7-486</text>
+      <text x="10" y="104" className="fill-muted-foreground stroke-none font-mono text-[7.5px]">640K RAM</text>
+      <path d={rows(10, 5, (o) => `M10 ${156 + o}h60`)} className="stroke-foreground/35" />
+    </Left>
+  </>
+);
+
+const Monitor = () => (
+  <>
+    <Box x={45} y={45} z={0} w={140} d={150} h={FLOOR} />
+    {/* The faces are lit like the logo: dark top, brightest on the right. */}
+    <g className="stroke-foreground/85">
+      <polygon points={poly([0, 0, FLOOR + CUBE], [CUBE, 0, FLOOR + CUBE], [CUBE, CUBE, FLOOR + CUBE], [0, CUBE, FLOOR + CUBE])} fill="#131313" />
+      <polygon points={poly([0, CUBE, FLOOR], [CUBE, CUBE, FLOOR], [CUBE, CUBE, FLOOR + CUBE], [0, CUBE, FLOOR + CUBE])} fill="#1f1f1f" />
+      <polygon points={poly([CUBE, 0, FLOOR], [CUBE, CUBE, FLOOR], [CUBE, CUBE, FLOOR + CUBE], [CUBE, 0, FLOOR + CUBE])} fill="#343434" />
+    </g>
+    <Top x={0} y={0} z={FLOOR + CUBE}>
+      <path d={rows(16, 7, (o) => `M50 ${32 + o}H180`)} className="stroke-foreground/35" />
+      <path d="M0 200H230" className="stroke-foreground/40" />
+    </Top>
+    <Left x={0} y={CUBE} z={FLOOR + CUBE}>
+      <rect x="9" y="9" width="212" height="176" rx="12" fill="#0f0f0f" />
+      <path d="M9 21 0 0M221 21l9-21M12 181 0 196M218 181l12 15" className="stroke-foreground/20" />
+      <text x="14" y="211" className="fill-foreground stroke-none font-mono text-[12px] font-semibold">s7net</text>
+      <path d={rows(8, 4, (o) => `M${78 + o} 201v14`)} className="stroke-foreground/45" />
+      <circle cx="132" cy="208" r="6" /><path d="M132 208v-6" />
+      <circle cx="152" cy="208" r="6" /><path d="M152 208l4-4" />
+    </Left>
+    <Right x={CUBE} y={CUBE} z={FLOOR + CUBE}>
+      <path d="M30 0V230" className="stroke-foreground/50" />
+      <path d={rows(18, 7, (o) => `M60 ${40 + o}H200`)} className="stroke-foreground/35" />
+    </Right>
+  </>
+);
+
+const Mouse = () => (
+  <>
+    <Top x={0} y={0}><path d="M236 262C236 246 250 246 250 232V120" className="stroke-foreground/50" /></Top>
+    <Box x={226} y={262} w={22} d={36} h={9} tone="bright" />
+    <Top x={226} y={262} z={9}><path d="M0 14H22M11 0V14" /></Top>
+  </>
 );
 
 /** A working old computer: a screen that answers commands and a keyboard that follows what is typed. */
@@ -214,30 +248,34 @@ const OldComputer = ({ fa = false }: { fa?: boolean }) => {
       <p className={`max-w-[62ch] p-4 text-muted-foreground sm:p-5 ${fa ? "leading-7" : "leading-6"}`}>{t.text}</p>
 
       <div dir="ltr" className="overflow-hidden border-t py-6 sm:py-10">
-        <div className="relative left-1/2 w-[122%] -translate-x-1/2 sm:w-full">
-          <svg viewBox="0 0 800 640" className="board block w-full select-none fill-none" strokeLinejoin="round" strokeLinecap="round">
-            <Case />
-            <circle cx="450" cy="346" r="3.5" fill={on ? "#62c073" : "#333"} />
-            <circle cx="626" cy="428" r="3" fill={on ? "#62c073" : "#333"} />
-            <circle cx="612" cy="428" r="3" fill={booted < boot.length && on ? "#ffb224" : "#333"} />
-            <g role="button" tabIndex={0} aria-label={t.power} aria-pressed={on} onClick={toggle} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), toggle())} className="group cursor-pointer outline-none">
-              <rect x="556" y="448" width="86" height="32" rx="4" fill="#242424" className="stroke-foreground/70 group-hover:stroke-foreground group-focus-visible:stroke-ring" />
-              <path d="M599 456v7M594 459a7 7 0 1 0 10 0" stroke={on ? "#62c073" : "currentColor"} strokeWidth="1.5" />
-            </g>
-
-            <polygon points={`182,${TOP} 566,${TOP} 600,${BOTTOM} 148,${BOTTOM}`} fill="#161616" className="stroke-foreground/70" />
-            <path d={`M148 ${BOTTOM}v9H600v-9`} fill="#0f0f0f" className="stroke-foreground/70" />
+        <div className="relative mx-auto max-w-[650px] [container-type:inline-size] max-sm:-mx-[3%]">
+          <svg viewBox={Object.values(VIEW).join(" ")} className="board block w-full select-none fill-none stroke-foreground/70" strokeLinejoin="round" strokeLinecap="round">
+            <Tower />
+            <Monitor />
+            <Left x={-96} y={230} z={212}>
+              <circle cx="52" cy="118" r="2.5" fill={on ? "#62c073" : "#333"} />
+              <circle cx="64" cy="118" r="2.5" fill={on && booted < boot.length ? "#ffb224" : "#333"} />
+            </Left>
+            <Left x={0} y={CUBE} z={FLOOR + CUBE}>
+              <g role="button" tabIndex={0} aria-label={t.power} aria-pressed={on} onClick={toggle} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), toggle())} className="group cursor-pointer outline-none">
+                <rect x="176" y="196" width="42" height="24" rx="3" fill="#2a2a2a" className="group-hover:stroke-foreground group-focus-visible:stroke-ring" />
+                <path d="M197 201v6M193 203.5a6 6 0 1 0 8 0" stroke={on ? "#62c073" : "currentColor"} />
+              </g>
+            </Left>
+            <Top x={0} y={0}><path d="M40 256V244H-6V200" className="stroke-foreground/50" /></Top>
+            <Box {...KEYBOARD} />
             <g aria-hidden>
-              {keys.map(({ id, label, points, x, y }) => (
-                <g key={id} onPointerDown={(e) => { e.preventDefault(); press(id); }} className="cursor-pointer">
-                  <polygon points={points} className={`transition-colors duration-150 ${pressed === id ? "fill-[#62c073] stroke-[#62c073]" : "fill-[#262626] stroke-foreground/45 hover:fill-[#3a3a3a]"}`} />
-                  <text x={x} y={y} textAnchor="middle" className="pointer-events-none fill-foreground/80 stroke-none font-mono text-[8px]">{label}</text>
+              {keys.map(({ id, label, x, y, w }) => (
+                <g key={id} onPointerDown={(e) => { e.preventDefault(); press(id); }} className={`key cursor-pointer ${pressed === id ? "pressed" : ""}`}>
+                  <Box x={x} y={y} z={KEYBOARD.h} w={w} d={10} h={4} />
+                  <Top x={x} y={y} z={KEYBOARD.h + 4}><text x={w / 2} y="7.5" textAnchor="middle" className="pointer-events-none fill-foreground stroke-none font-mono text-[7px]">{label}</text></Top>
                 </g>
               ))}
             </g>
+            <Mouse />
           </svg>
 
-          <div data-on={on} onClick={() => !window.getSelection()?.toString() && input.current!.focus({ preventScroll: true })} className="tube absolute left-[26.5%] top-[10.2%] h-[39%] w-[47%] cursor-text overflow-hidden text-[10px] leading-[1.55] sm:text-[13px]">
+          <div data-on={on} style={screenStyle} onClick={() => !window.getSelection()?.toString() && input.current!.focus({ preventScroll: true })} className="tube absolute cursor-text overflow-hidden text-[length:calc(100cqw*11.5/498)] leading-[1.5] sm:text-[length:calc(100cqw*8/498)]">
             <div className="tube-picture h-full">
               <div ref={page} className="h-full overflow-y-auto px-[6%] py-[5%] [scrollbar-width:none]">
                 {boot.slice(0, booted).map(({ text }, i) => <p key={i} dir="auto" className="min-h-[1.55em]">{text}</p>)}

@@ -306,6 +306,27 @@
     stroke: #ffb224;
   }
 
+  /* Keys of the old computer go down when pressed. */
+  .key {
+    transition: transform 120ms;
+  }
+  .key .solid {
+    --shade: 19%;
+    --edge: 0.5;
+  }
+  .key:hover .solid {
+    --shade: 28%;
+  }
+  .key.pressed {
+    transform: translateY(3px);
+  }
+  .key.pressed .solid {
+    --edge: 1;
+  }
+  .key.pressed .face-top {
+    fill: #2f7d42;
+  }
+
   /* The picture tube of the old computer. */
   .tube {
     font-family: "Geist Mono Variable", "Vazirmatn Variable", monospace;

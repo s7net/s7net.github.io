@@ -104,7 +104,7 @@ const Hall = ({ fa = false }: { fa?: boolean }) => {
   }, [door]);
 
   return (
-    <section ref={box} id="hall" style={{ "--overlap": -OVERLAP } as CSSProperties} className="relative left-1/2 mb-[calc((100svh-3.5rem)*var(--overlap))] h-[calc(100svh+440vh)] w-screen -translate-x-1/2 bg-background motion-reduce:mb-0 motion-reduce:h-[70svh]">
+    <section ref={box} id="hall" style={{ "--overlap": -OVERLAP } as CSSProperties} className="relative mx-[calc(50%-50vw)] mb-[calc((100svh-3.5rem)*var(--overlap))] h-[calc(100svh+440vh)] w-screen bg-background motion-reduce:mb-0 motion-reduce:h-[70svh]">
       <div className="sticky top-14 h-[calc(100svh-3.5rem)] overflow-hidden border-t motion-reduce:h-full">
         <canvas ref={canvas} aria-hidden className="block h-full w-full" />
         <div ref={caption} className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent pt-24">
