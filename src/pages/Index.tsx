@@ -10,12 +10,22 @@ import Experience from "@/components/Experience";
 import SkillIcons from "@/components/SkillIcons";
 import Services from "@/components/Services";
 import Chaos from "@/components/Chaos";
+import Hall from "@/components/Hall";
+import OldComputer from "@/components/OldComputer";
 import Projects from "@/components/Projects";
 import Tools from "@/components/Tools";
 import Timeline from "@/components/Timeline";
 import Contact from "@/components/Contact";
 
-const sections = [Activity, About, Experience, SkillIcons, Services, Chaos, Projects, Tools, Timeline];
+const before = [Activity, About, Experience, SkillIcons, Services, Chaos];
+const after = [Projects, Tools, Timeline, OldComputer];
+
+const fold = (Section: () => JSX.Element, i: number) => (
+  <InView key={i} className="fold relative">
+    <div aria-hidden className="hatch" />
+    <Section />
+  </InView>
+);
 
 const Index = () => {
   const main = useRef<HTMLElement>(null);
@@ -28,12 +38,9 @@ const Index = () => {
       <div className="relative">
         <Floaters />
         <main ref={main} className="frame">
-          {sections.map((Section, i) => (
-            <InView key={i} className="fold">
-              <div aria-hidden className="hatch" />
-              <Section />
-            </InView>
-          ))}
+          {before.map(fold)}
+          <Hall />
+          {after.map(fold)}
           <div aria-hidden className="hatch" />
         </main>
       </div>

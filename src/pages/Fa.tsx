@@ -3,6 +3,8 @@ import Avatar from "@/components/Avatar";
 import BuildStage from "@/components/BuildStage";
 import BrandIcon from "@/components/BrandIcon";
 import Chaos from "@/components/Chaos";
+import Hall from "@/components/Hall";
+import OldComputer from "@/components/OldComputer";
 import Floaters from "@/components/Floaters";
 import InView from "@/components/InView";
 import Logo from "@/components/Logo";
@@ -179,9 +181,10 @@ const Fa = () => (
 
         <div aria-hidden className="hatch" />
         <InView><Chaos fa /></InView>
+        <Hall fa />
 
         <div aria-hidden className="hatch" />
-        <section id="work">
+        <section id="work" className="relative">
           <h2 className={title}>پروژه‌ها</h2>
           <div className="divide-y">
             {projects.map((p) => (
@@ -199,6 +202,9 @@ const Fa = () => (
             ))}
           </div>
         </section>
+
+        <div aria-hidden className="hatch" />
+        <InView><OldComputer fa /></InView>
         <div aria-hidden className="hatch" />
       </main>
     </div>
