@@ -25,6 +25,12 @@ const persian = [
   ['"@id": "https://s7net.ir/#page",\n            "url": "https://s7net.ir/"', '"@id": "https://s7net.ir/fa/#page",\n            "url": "https://s7net.ir/fa/"'],
   ['"inLanguage": "en"', '"inLanguage": "fa"'],
   ['"name": "AmirHossein Soleimani (s7net)"', '"name": "امیرحسین سلیمانی (s7net)"'],
+  [
+    '"name": "AmirHossein Soleimani",\n            "alternateName": ["امیرحسین سلیمانی", ',
+    '"name": "امیرحسین سلیمانی",\n            "alternateName": ["AmirHossein Soleimani", ',
+  ],
+  ["DevOps engineer who runs Linux servers, automates the work around them and builds open source tools.", "مهندس DevOps که سرورهای لینوکسی را مدیریت و کارهایشان را خودکار می‌کند و ابزار متن‌باز می‌سازد."],
+  ['"jobTitle": "DevOps engineer"', '"jobTitle": "مهندس DevOps"'],
 ].reduce((text, [from, to]) => swap(text, from, to), page);
 
 await mkdir("dist/fa", { recursive: true });

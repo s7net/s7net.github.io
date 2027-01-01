@@ -137,7 +137,7 @@ const Fa = () => (
       <main className="frame">
         <div aria-hidden className="hatch" />
         <section id="about">
-          <h2 className={title}>درباره من</h2>
+          <h2 className={title}>درباره امیرحسین سلیمانی</h2>
           <div className="space-y-4 p-4 leading-8 text-muted-foreground sm:p-5">
             <p className="text-foreground">
               من امیرحسین سلیمانی هستم (<span lang="en" dir="ltr">AmirHossein Soleimani</span>)، مهندس DevOps، و

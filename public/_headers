@@ -1,2 +1,6 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The same site also answers on pages.dev. Only s7net.ir belongs in search results.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
